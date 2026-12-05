@@ -72,3 +72,7 @@ When answering `PHDK help <command>`, show only the targeted detail, its materia
 - Review every catalog `standard` against the actual source path and every aliases/command collision. Each newly introduced command must be added to the catalog within that release.
 - Include offline synthetic tests for all-command output, aliases/detail, project-intent and missing-evidence fallback, and no-write behavior. Static source checks do not prove downstream assistant obedience or actual project readiness.
 - No background onboarding ping, automatic command activation, new GitHub Action or project-wide migration is introduced.
+
+## Cryptography within existing commands (v4.4.0)
+
+`PHDK_CRYPTOGRAPHY_STANDARD.md` makes applicable supported PQC implementation part of Plan/Auto and existing Secure/Check/Upgrade review. Explain that implementation and per-hop runtime verification are distinct, with evidence-backed exceptions. No new command or stage is introduced. Help only explains this relationship; it does not run the inventory validator, probes, remediation, Auto or UAT.

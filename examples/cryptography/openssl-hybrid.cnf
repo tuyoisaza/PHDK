@@ -1,0 +1,15 @@
+# Strict TLS profile for a service that actually consumes this OpenSSL config.
+# Loading it does not configure Railway's edge or prove a negotiated connection.
+# Review existing application/provider/FIPS configuration before integrating.
+openssl_conf = phdk_init
+
+[phdk_init]
+ssl_conf = phdk_ssl
+
+[phdk_ssl]
+system_default = phdk_tls
+
+[phdk_tls]
+MinProtocol = TLSv1.3
+MaxProtocol = TLSv1.3
+Groups = X25519MLKEM768

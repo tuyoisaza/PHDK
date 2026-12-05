@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "cryptography-inventory",
+      "profile": "local",
+      "kind": "contract",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_phdk_crypto_validate.py"],
+      "timeout_sec": 30
+    },
+    {
+      "id": "cryptography-distribution",
+      "profile": "local",
+      "kind": "contract",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_phdk_coherence_checker.py"],
+      "timeout_sec": 30
+    },
+    {
+      "id": "native-tls-profile",
+      "profile": "local",
+      "kind": "unit",
+      "argv": ["node", "--test", "tests/test_crypto_tls_profile.mjs"],
+      "timeout_sec": 30
+    },
+    {
+      "id": "node-policy-preservation",
+      "profile": "local",
+      "kind": "static",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_phdk_node26_policy.py"],
+      "timeout_sec": 30
+    },
+    {
+      "id": "upgrade-consent-preservation",
+      "profile": "local",
+      "kind": "static",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_phdk_upgrade_confirmation_policy.py"],
+      "timeout_sec": 30
+    },
+    {
+      "id": "database-boundary-preservation",
+      "profile": "local",
+      "kind": "static",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_phdk_database_access_policy.py"],
+      "timeout_sec": 30
+    }
+  ]
+}

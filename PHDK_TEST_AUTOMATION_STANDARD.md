@@ -8,6 +8,12 @@
 
 # PHDK Universal Test Automation Standard (v3.4.0)
 
+## Cryptography checks use the existing local profile (v4.4.0)
+
+For changes covered by [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md), reuse the bounded `local` profile for source/configuration checks and inspected hermetic tests of policy, versioned metadata, exception expiry, prohibited downgrade and rotation/compatibility behavior actually changed. Use the dependency-free `scripts/phdk_crypto_validate.py` for a project-owned inventory matching `schemas/cryptography-inventory.v1.schema.json`. It validates declarations and evidence consistency only; a valid example or PASS never proves effective transport, provider support or cryptographic correctness.
+
+No local listener, TLS handshake to a real endpoint, database connection, packet/key logging, external scanner or new test infrastructure is authorized by this profile. Actual negotiated-group/interoperability evidence belongs to the existing separately explicit deployed UAT scope. Keep test counts proportional to material risk and reuse current results; do not test cryptographic primitives already supplied by maintained libraries merely to fill a checklist.
+
 ## Purpose
 All current and future PHDK-managed projects should **reuse one lightweight, vendored Python orchestrator**, not invent per-project test infrastructure. The common runner executes each repository's existing native tools (TypeScript, Python, Go, Java, Rust, PHP, etc.) through a small project-owned test manifest, captures bounded evidence and returns one exit code plus JSON/Markdown reports. It does not discover test cases automatically, replace native test frameworks, act as a sandbox or create a background job.
 

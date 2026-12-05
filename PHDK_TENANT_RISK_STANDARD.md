@@ -62,6 +62,10 @@ Shared vs dedicated options must distinguish **logical isolation, administrative
 
 Always protect tenant traffic and sensitive stored data/backups. For data requiring extra protection (e.g. high-impact personal/medical/financial fields, tenant-controlled secrets, contractual key segregation), assess authenticated field-level encryption (such as a supported AEAD implementation using AES-256-GCM), envelope encryption with KMS-managed key-encryption keys, key per tenant, separation of duties, key rotation/revocation and recoverability. These are **conditional** controls—not universal directives to encrypt every column or buy KMS. Account for search/indexing, accessibility, backup restore, key loss, audit and performance. Never implement encryption merely as a UI toggle; never store a key next to its protected data or expose plaintext in logs/AI prompts. Do not use reversible encryption for passwords.
 
+### Post-quantum coverage across tenant boundaries (v4.4.0)
+
+Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) to applicable tenant-data transport, key protection and signatures. Base urgency on exposure and required confidentiality lifetime, including capture-now/decrypt-later risk. Implement supported compatible PQC within authorized scope at every identified relevant hop, and link one shared inventory/exception record from the tenant assessment. A verified edge connection neither proves origin/database coverage nor changes tenant authorization or isolation. Unknown provider support and scoped, expiring compatibility exceptions remain explicit; PQC does not require a new risk tier, dedicated database, per-tenant KMS purchase or automatic provider/key migration.
+
 ## 6. Lifecycle contract and decision gates
 
 - **Capture:** detect single/multi/unknown; inspect exposure and sensitivity, interview only unresolved material risks one question at a time, and produce/update the provisional `TENANT_RISK_ASSESSMENT.md` for applicable multi-tenant plans, with explicit unknowns, owner decisions and requirements links. For a true single-tenant project, record N/A with evidence.

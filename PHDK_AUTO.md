@@ -30,6 +30,14 @@ When the active product goal has multi-tenancy, load `PHDK_TENANT_RISK_STANDARD.
 
 # PHDK Auto
 
+## Implement supported post-quantum protection (v4.4.0)
+
+Use [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) during the existing Plan, implementation, Secure and Check steps. **Post-Quantum by Default, Compatibility by Exception** requires effective implementation of applicable standardized, maintained and interoperable PQC within the authorized goal. Auto/Force MUST implement compatible repository-owned changes available in that scope; recording readiness or a recommendation cannot close a supported implementation gap.
+
+Reuse the run's Stack Security Review and one cryptographic inventory, refreshing only changed/stale boundaries. Retain current per-hop evidence and distinguish `PQC_IMPLEMENTED` from `PQC_VERIFIED`; native algorithm availability, a build, or a protected browser-to-edge hop does not prove end-to-end protection. Resolve invalid/expired exceptions and known scoped implementation gaps; preserve evidenced compatibility exceptions with an owner and review date. Classify unknown provider support as `UNVERIFIED` and state the concrete next evidence/action.
+
+Preserve runtime-major, breaking-migration, provider-setting, key/credential and spending boundaries. Do not add a proxy, service, custom protocol or automatic downgrade to manufacture compliance. Use permitted source and hermetic checks; actual live negotiation and acceptance remain within existing explicit UAT authorization. `UAT NOT RUN` alone never blocks development delivery or becomes `PQC_VERIFIED`. Standards publication does not migrate downstream projects, and Upgrade Force still requires its separate affirmative Auto consent.
+
 ## v2.91.0 — Collect during Auto; evaluate only after explicit accepted UAT
 
 Auto/Force records only material reusable-code observations in the existing `PHDK_RETROSPECTIVE_STANDARD.md` artifact. It MUST NOT scan modules each milestone, conduct a full export discovery in Auto, or enter UAT Prep/UAT/UAT Fix. After ordinary verified delivery, offer explicit `PHDK uat` and leave `POST_UAT_EXPORT_REVIEW: DEFERRED_UAT_NOT_RUN` if reported. In the later owner-authorized UAT session, `PHDK_POST_UAT_EXPORT_STANDARD.md` performs one read-only inventory only on an actually accepted final deployed revision after verified UAT Fix if necessary. The result is one batched recommendation, not module publication, a new milestone, extra UAT permission, or an Auto completion prerequisite.

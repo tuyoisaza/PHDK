@@ -1,3 +1,12 @@
+## v4.4.0 — 2026-12-05
+
+### MINOR — Post-Quantum by Default, Compatibility by Exception
+
+- Require actual standardized, maintained and interoperable PQC for applicable authorized implementations, with native TLS 1.3 / X25519MLKEM768 as the preferred transport profile. Distinguish key establishment, signatures and symmetric encryption; preserve protocol interoperability and authentication.
+- Add `PHDK_CRYPTOGRAPHY_STANDARD.md`, a project-owned per-boundary inventory contract/schema, synthetic example, read-only evidence-consistency validator and native Node/OpenSSL reference configurations. Evidence-backed exceptions have owners, review dates and remediation; configuration/support alone cannot earn PQC_VERIFIED.
+- Integrate existing Plan/Auto/Secure/Check/Upgrade/Preflight, stack, tenancy/database, tests/UAT, Help and managed agent/skill/native routing, with canonical/installed-layout guards and bounded hermetic regression tests.
+- Preserve current implementation authority, separate post-Upgrade Auto consent, explicit-only UAT, real security controls and provider/spending boundaries. No new command, stage, service, scanner, background job or automatic downstream rollout. Railway PQC remains unverified per hop; this standards release is not production protection evidence.
+
 ## v4.3.0 — 2026-11-19
 
 ### MINOR — Mandatory optional-to-user microphone dictation in Juleth

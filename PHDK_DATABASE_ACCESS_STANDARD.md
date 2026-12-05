@@ -22,6 +22,10 @@ This exception applies to **data inspection only**. It does not initiate UAT Pre
 
 If no safe authorized path exists, stop with `DIAGNOSTIC_BLOCKED` and a concrete access gap. Do not fall back to raw data export, speculative scripts, broad credential extraction, SSH improvisation, public exposure or unauthorized alternative tools.
 
+### Cryptographic transport evidence (v4.4.0)
+
+Use [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) to distinguish the database connection from any tunnel, edge or application TLS hop. Inspect existing client/server/library configuration and retained evidence within current diagnostic scope; a private hostname, tunnel or application Node/OpenSSL version does not prove PQC on the database connection. Preserve certificate/peer verification and document applicable missing/unknown support in the shared inventory. This read-only data-diagnostic permission does not authorize a PQC probe, `ssl_groups`/server-setting change, new proxy, key rotation or fallback that weakens transport. Live interoperability testing remains separately explicit UAT; provider/database writes retain their own scope.
+
 ## Query discipline — PostgreSQL default
 
 - Prefer `information_schema`, limited `pg_catalog`, migration metadata and aggregate counts. Query actual rows only when necessary to answer the specific request, with an appropriate tenant/business predicate, a narrow column projection and a finite row limit (**default 50 rows maximum**). Never do `SELECT *`, full-table dumps, sensitive profile discovery, cross-tenant enumeration or open-ended paging.

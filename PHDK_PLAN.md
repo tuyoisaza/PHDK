@@ -12,6 +12,14 @@ For current and future projects, use `PHDK_TEST_AUTOMATION_STANDARD.md` to selec
 
 # PHDK Plan Standard
 
+## Plan effective post-quantum protection (v4.4.0)
+
+Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) within the existing architecture and milestone plan. Reuse one project-owned cryptographic inventory with the Stack Security Review; record purpose, data confidentiality lifetime, transport/at-rest/signature boundary, dependency/provider support and source versus deployed evidence. Prioritize long-lived confidential information exposed to capture now and decryption later.
+
+For each applicable boundary, plan actual supported PQC implementation, migration/rollback and focused verification. For TLS, identify both peers and every termination hop before selecting TLS 1.3 hybrid `X25519MLKEM768`. Distinguish post-quantum key establishment from authentication and signatures; a supported runtime alone is insufficient. A demonstrated compatibility constraint needs its scoped exception, responsible owner, review/expiry date and next action; unknown support needs investigation, not an invented exception or completed protection claim.
+
+New projects include compatible PQC work in their implementation scope. Existing projects distinguish authorized compatible source changes from material breaking migrations, provider/key operations or new spending that need their own scope. Reuse existing plans and evidence; do not create another command, stage or standing scan. Planning does not execute UAT or live TLS/database probes.
+
 ## Deliverable-first milestones (v3.3.0)
 
 Apply `PHDK_DELIVERY_STOP_LOSS_STANDARD.md` in existing `MILESTONE_PLAN.md`: ID, concrete capability/enabling base, dependency order, included/excluded scope, critical controls, permitted technical evidence, source target, and actual PR/remote SHA closure criterion. WIP one. Avoid giant domain buckets and unsafe artificial splitting of auth/schema/migrations. The execution plan must produce incremental verifiable deliveries, not only workstream activity.

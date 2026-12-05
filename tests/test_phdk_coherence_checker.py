@@ -88,5 +88,38 @@ class SelfCoherenceTest(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("deprecated PMO-only delegation rule", proc.stderr)
 
+    def test_missing_crypto_distribution_dependency_is_rejected(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "phdk-standards"
+            root.mkdir()
+            for source, destination in mappings():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / source, target)
+            manifest = root / "PHDK_MANIFEST.txt"
+            dependency = "examples/cryptography/node-tls-profile.mjs"
+            manifest.write_text(manifest.read_text(encoding="utf-8").replace(
+                f"{dependency} | {dependency}\n", ""), encoding="utf-8")
+            (root / dependency).unlink()
+            proc = run_checker(root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn(f"cryptography manifest must vendor {dependency}", proc.stderr)
+
+    def test_crypto_route_outside_managed_block_is_insufficient(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "phdk-standards"
+            root.mkdir()
+            for source, destination in mappings():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / source, target)
+            native = root / "PHDK_NATIVE_RULES.md"
+            route = "phdk-standards/PHDK_CRYPTOGRAPHY_STANDARD.md"
+            body = native.read_text(encoding="utf-8").replace(route, "unrouted-policy")
+            native.write_text(f"External note: {route}\n" + body, encoding="utf-8")
+            proc = run_checker(root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("cryptography route missing from native managed block", proc.stderr)
+
 if __name__ == "__main__":
     unittest.main()

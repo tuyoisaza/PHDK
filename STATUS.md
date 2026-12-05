@@ -1,5 +1,15 @@
 # PHDK publication status
 
+## v4.4.0 post-quantum implementation standard
+
+Recorded 2026-12-05. Owner-approved implementation and version bump; baseline main `68d66649172838ac40b789e09eea6c7224c2482c` / v4.3.0. Candidate branch: `phdk/v4.4.0/post-quantum-default`. MINOR adds the implement-by-default cryptography contract, shared evidence schema/validator, native reference configurations and lifecycle/managed-entrypoint routing.
+
+VERSION, README, CHANGELOG and Evolution agree on v4.4.0. The manifest has 157 unique mappings. The inspected local runner passed all six checks (46 cases), including canonical/installed distribution, inventory rejection cases and native TLS option construction. Independent source review completed; see [the release audit](docs/audits/phdk-v4.4.0-cryptography-2026-12-05.md). No effective downstream PQC protection is asserted.
+
+This is a prepublication checkpoint. The already-authorized commit, PR, merge and independent remote-main readback establish publication; their actual evidence supersedes this dated pending state without a new approval or version-only release. Earlier checkpoints are historical.
+
+---
+
 ## v2.65.3 Company Co document corpus
 
 Recorded 2026-10-23. The owner requested the fictional quality-management documents and then explicitly authorized `push to main`. Baseline: `67a5ccfcfb3a34dce10eae1790d28e9adefa45b7` / v2.65.2. Candidate branch: `docs/v2.65.3-companyco-sgc-fixtures`; PATCH publication of optional sample content.
