@@ -157,3 +157,12 @@ PHDK_PRODUCTION_VERIFICATION.md | PHDK_PRODUCTION_VERIFICATION.md
 PHDK_DEPLOYMENT_VERSION_STANDARD.md | PHDK_DEPLOYMENT_VERSION_STANDARD.md
 PHDK_HOOK_COMPATIBILITY.md | PHDK_HOOK_COMPATIBILITY.md
 PHDK_SECURE.md | PHDK_SECURE.md
+
+# Cryptography policy, evidence contract and native reference configurations
+PHDK_CRYPTOGRAPHY_STANDARD.md | PHDK_CRYPTOGRAPHY_STANDARD.md
+schemas/cryptography-inventory.v1.schema.json | schemas/cryptography-inventory.v1.schema.json
+scripts/phdk_crypto_validate.py | scripts/phdk_crypto_validate.py
+examples/cryptography/inventory.example.json | examples/cryptography/inventory.example.json
+examples/cryptography/README.md | examples/cryptography/README.md
+examples/cryptography/node-tls-profile.mjs | examples/cryptography/node-tls-profile.mjs
+examples/cryptography/openssl-hybrid.cnf | examples/cryptography/openssl-hybrid.cnf

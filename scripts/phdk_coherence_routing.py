@@ -4,6 +4,40 @@ import re
 
 
 def run_routing_checks(errors, source_destinations, policy_path):
+    # Crypto policy must survive vendoring and reach active entrypoints. This
+    # source-only guard cannot attest a deployment or the truth of an inventory.
+    crypto_policy = "PHDK_CRYPTOGRAPHY_STANDARD.md"
+    crypto_dependencies = (
+        crypto_policy, "schemas/cryptography-inventory.v1.schema.json",
+        "scripts/phdk_crypto_validate.py",
+        "examples/cryptography/inventory.example.json",
+        "examples/cryptography/README.md",
+        "examples/cryptography/node-tls-profile.mjs",
+        "examples/cryptography/openssl-hybrid.cnf",
+    )
+    for source in crypto_dependencies:
+        if source_destinations.get(source) != source:
+            errors.append(f"cryptography manifest must vendor {source} at its documented path")
+    for source in (
+        "AGENTS.md", "SKILL.md", "PHDK_NATIVE_RULES.md", "README.md",
+        "PHDK_PLAN.md", "PHDK_AUTO.md", "PHDK_SECURE.md", "PHDK_CHECK.md",
+        "PHDK_UPGRADE.md", "PHDK_PREFLIGHT.md", "technical_stack.md",
+        "PHDK_TENANT_RISK_STANDARD.md", "PHDK_DATABASE_ACCESS_STANDARD.md",
+        "PHDK_TEST_AUTOMATION_STANDARD.md", "PHDK_PRODUCTION_VERIFICATION.md",
+        "UAT_STANDARD.md", "DEVSECOPS.md", "PHDK_HELP.md",
+    ):
+        file = policy_path(source)
+        body = file.read_text(encoding="utf-8") if file.is_file() else ""
+        if crypto_policy not in body:
+            errors.append(f"cryptography routing missing in {source}")
+        if source == "PHDK_NATIVE_RULES.md":
+            managed = re.search(
+                r"<!-- PHDK-MANAGED:START -->(.*?)<!-- PHDK-MANAGED:END -->",
+                body, re.S,
+            )
+            if not managed or f"phdk-standards/{crypto_policy}" not in managed.group(1):
+                errors.append("cryptography route missing from native managed block")
+
     # Verify the published session policy and compact routing on either manifest layout.
     for source, markers in {
         "PHDK_AUTO_CONTINUITY.md": ["SESSION_HANDOFF", "bounded work session", "status", "fresh conversation"],

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "SYNTHETIC_EXAMPLE_NOT_A_DEPLOYMENT",
+  "repository_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewed_at": "2026-12-05",
+  "boundaries": [
+    {
+      "id": "app-to-service",
+      "scope": "SYNTHETIC example application to service TLS hop",
+      "purpose": "tls_key_establishment",
+      "environment": "synthetic",
+      "deployed_revision": null,
+      "data_class": "synthetic confidential records",
+      "confidentiality_years": 10,
+      "owner": "example-security-owner",
+      "support": "SUPPORTED",
+      "support_evidence": [
+        "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/"
+      ],
+      "current_algorithm": "X25519MLKEM768",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "PQC_IMPLEMENTED",
+      "implementation": {
+        "source": "synthetic-source-reference-not-a-deployment",
+        "repository_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Obtain permitted effective negotiation evidence for both identified peers; no live test is authorized by this example."
+    },
+    {
+      "id": "browser-to-provider-edge",
+      "scope": "SYNTHETIC managed-provider edge termination",
+      "purpose": "tls_key_establishment",
+      "environment": "synthetic",
+      "deployed_revision": null,
+      "data_class": "synthetic confidential records",
+      "confidentiality_years": 10,
+      "owner": "example-security-owner",
+      "support": "UNKNOWN",
+      "support_evidence": [
+        "https://docs.railway.com/networking/edge-networking"
+      ],
+      "current_algorithm": null,
+      "target_algorithm": "X25519MLKEM768",
+      "status": "UNVERIFIED",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Confirm provider-specific hybrid group support and permitted per-hop evidence; TLS 1.3 documentation alone does not prove PQC."
+    },
+    {
+      "id": "stored-data",
+      "scope": "SYNTHETIC symmetric data encryption; asymmetric key wrapping must be inventoried separately",
+      "purpose": "symmetric_encryption",
+      "environment": "synthetic",
+      "deployed_revision": null,
+      "data_class": "synthetic confidential records",
+      "confidentiality_years": 10,
+      "owner": "example-security-owner",
+      "support": "UNKNOWN",
+      "support_evidence": [],
+      "current_algorithm": "AES-256-GCM",
+      "target_algorithm": "AES-256-GCM",
+      "status": "NOT_APPLICABLE",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": "Bulk symmetric encryption is outside the asymmetric PQC transition; assess encryption/key/nonce controls separately.",
+      "next_action": "Inventory any asymmetric key wrapping as its own key_establishment boundary."
+    }
+  ]
+}

@@ -31,6 +31,10 @@ At authorized PHDK command entry, after installation detection, invoke the vendo
 
 Before invoking the copier, check historical canonical source provenance, committed customizations and active handoff/interview instructions under PHDK_UPGRADE.md. A clean worktree does not prove the absence of committed owner changes. Plain Upgrade may replace only verified historical canonical blobs and preserves unproven customizations; Force restores every current manifest-owned PHDK destination but protects unknown extras and owner text outside managed native blocks. Disclose unclassified active files instead of claiming full coherence; do not infer Force from Preflight.
 
+## Cryptographic context reuse (v4.4.0)
+
+When the existing trigger requires a Stack Security Review, include [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) and the project's single cryptographic inventory in that review. Identify applicable PQC implementation gaps, current support/evidence and expired exceptions; refresh only changed or stale inputs. Do not repeat a full cryptographic review at each unchanged stage or treat runtime availability as negotiated protection. Read-only Help/Heal/Check profiles retain their exclusions. Preflight does not grant live TLS/database probing, provider writes, key rotation, new scanning infrastructure, Auto entry or UAT permission.
+
 ## Purpose
 
 Every PHDK command must begin with a fast, bounded preflight before doing substantive work.

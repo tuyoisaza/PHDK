@@ -34,6 +34,14 @@ Apply `PHDK_TENANT_RISK_STANDARD.md` to actual/proposed multi-tenant projects. C
 
 # PHDK Check Standard
 
+## Effective cryptography and PQC compliance (v4.4.0)
+
+Audit [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) against actual source, the shared cryptographic inventory, Stack Security Review and current retained evidence. Readiness alone is not compliance. Require applicable, compatible PQC implementation in authorized development scope; missing implementation is `PQC_GAP`, configured but unobserved protection is `PQC_IMPLEMENTED`, and unsupported/unknown runtime claims must not be relabeled `PQC_VERIFIED`. Evidence applies only to its named hop, purpose and revision; hybrid TLS key establishment is separate from signature/certificate authentication.
+
+Validate scoped exceptions, their compatibility evidence, owner, review/expiry and next action. An expired or unsupported exception cannot conceal a gap. `NOT_APPLICABLE` requires an actual purpose/applicability rationale; unknown Railway or database support is `UNVERIFIED`, not N/A or a fabricated exception. Reuse the existing report's severity and remediation categories without treating every PQC gap as Critical. Missing optional UAT remains `DEFERRED — OWNER OPT-IN`; it does not erase known source gaps or permit a runtime PASS.
+
+Bare Check inspects existing evidence and reports; it never probes TLS endpoints, opens a database connection, changes provider settings or initiates UAT. In authorized remediation, use the offline `scripts/phdk_crypto_validate.py` and focused hermetic checks where applicable, then update the existing evidence. Its successful result proves only inventory consistency. Check Fix/Auto implement compatible in-scope source changes; provider/key operations, new expenses, breaking migrations and residual-risk decisions retain their actual authorization boundaries.
+
 ## Node.js 26 LTS policy conformity (v3.2.0)
 
 For a new Node-based product, compare actual `engines`, version files, locks, builders/images and hosted configuration with patched **Node.js 26.x Active LTS** declared in `technical_stack.md`. An older Node 24/22 new-project exception needs compatibility evidence, supported EOL and an ADR. For an existing product, inspect the Node 26 migration recommendation, impact/rollback plan and current security patch; a patched supported older major with a documented plan is not automatically a GAP. Node 20/EOL is a security finding, while unauthorised major changes are DECISION REQUIRED rather than a Check Fix. Actual deployed patch/major without observation is UNVERIFIED. Bare Check remains read-only, and only separately authorized UAT validates behavior.

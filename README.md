@@ -1,3 +1,5 @@
+**Post-Quantum by Default (v4.4.0):** [PHDK cryptography](PHDK_CRYPTOGRAPHY_STANDARD.md) requires actual supported, maintained and interoperable PQC in applicable authorized implementations, with evidence-backed compatibility exceptions. Prefer native TLS 1.3 / X25519MLKEM768; track each termination boundary and distinguish configured capability from effective protection and authentication. Reuse one project-owned inventory across Plan/Auto/Secure/Check/Upgrade. Includes [native reference configurations](examples/cryptography/README.md), a versioned schema and an offline evidence-consistency validator. No new command, provider, automatic UAT or downstream migration; publishing this standard does not claim any existing product is PQC-protected.
+
 **Juleth voice input (v4.3.0):** Every new interactive PHDK product with the 🤖 Continuous Improvement drawer includes **microphone dictation** alongside typing inside the support composer, with browser/permission detection, editable transcript, manual submission, transparent privacy disclosure and typed-text fallback. The shared four-element top-left widget does not change. Browser speech can use a remote provider; PHDK does not store raw audio or mandate a paid AI service. Existing apps adopt only through a separately authorized implementation; this standards release is not a deployed bot. [Support contract](PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md).
 
 **ULEDS portfolio coherence (v4.2.1):** Reconciles [ULEDS](PHDK_ULEDS_STANDARD.md) and [PHDK heal](PHDK_HEAL_STANDARD.md) across onboarding, UX/Design, security, PMO, tests, Help, quality and reuse. The optional `PHDK_OBSERVABILITY_ANALYTICS.md` standard is now vendored, without auto-enabling monitoring. New catalog candidate `starter.uleds-continuous-improvement` is **SPECIFICATION_ONLY**, not a released module. The offline event validator now rejects malformed, untrusted event payloads consistently with its JSON Schema. The shared `vX.Y.Z [clipboard] [trash] [🤖]` widget remains mandatory in new interactive apps; PHDK heal remains read-only planning. This release does not create servers, collect existing customer data, launch UAT or upgrade downstream products.
@@ -31,7 +33,7 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v4.3.0**
+**Version v4.4.0**
 
 **v3 self-hosting:** PHDK now checks its own 600-line Python limit before distribution. The static coherence checker is modular, with three manifest-vendored scripts and canonical/installed-layout regression fixtures; no downstream Git hook exemption is required. See [the release audit](docs/audits/phdk-v3.0.0-coherence-2026-11-07.md). The separate private PHDK-Modules repository currently has an **empty module catalog**, so it is not yet a source of installable, tested modules.
 
@@ -500,6 +502,7 @@ Intent before implementation; visible design before dependent UI coding; require
 | Main delivery | [MAIN_DELIVERY_STANDARD.md](MAIN_DELIVERY_STANDARD.md) |
 | AI administration | [AI_ADMIN_STANDARD.md](AI_ADMIN_STANDARD.md) |
 | Testing rules | [TESTING_STANDARD.md](TESTING_STANDARD.md) |
+| Cryptography/PQC, key lifecycle and per-hop evidence | [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) |
 | Security/tenant risk | [DEVSECOPS.md](DEVSECOPS.md), [PHDK_TENANT_RISK_STANDARD.md](PHDK_TENANT_RISK_STANDARD.md) |
 | Versioning | [VERSIONING.md](VERSIONING.md) |
 | Upgrade | [PHDK_UPGRADE.md](PHDK_UPGRADE.md) |

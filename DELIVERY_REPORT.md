@@ -1,3 +1,23 @@
+# PHDK delivery checkpoint — v4.4.0
+
+Recorded: 2026-12-05. Scope: implement and publish the owner's approved PHDK post-quantum standard with a MINOR version bump. Baseline main: `68d66649172838ac40b789e09eea6c7224c2482c` / v4.3.0. Candidate: `phdk/v4.4.0/post-quantum-default` → canonical `main`.
+
+The release requires actual applicable supported PQC implementation, supplies native TLS configuration and a strict inventory/evidence contract, and routes the existing lifecycle and managed agent instructions coherently. It preserves current authority, provider controls, separate Auto consent and explicit UAT. See [the detailed audit](docs/audits/phdk-v4.4.0-cryptography-2026-12-05.md).
+
+| Delivery field | Observed at this checkpoint |
+|---|---|
+| VERSION_BUMP | PASS — 4.3.0 → 4.4.0; VERSION/README/newest CHANGELOG/Evolution agree. |
+| SCOPE_AND_CHECKS | PASS — six bounded local checks, 46 cases; canonical/installed coherence with 157 mappings; independent review. |
+| COMMIT_PREFIX | PENDING — use `v4.4.0 feat(crypto): require supported post-quantum protection`. |
+| PUSH_AND_PR | PENDING — ordinary scoped branch/PR/merge under existing authorization. |
+| REMOTE_MAIN | PENDING — independently read SHA/version/content after merge. |
+
+This is truthful prepublication evidence, not an incomplete user authorization. Actual publication responses/readback supersede pending fields; no redundant version-only release is needed to restamp this checkpoint. Development tests cover the candidate worktree; the runner's precommit Git SHA identifies its baseline.
+
+UAT/live handshake/deployment verification: **NOT RUN**. No downstream product migration, provider/key/billing operation or new automation was performed. Open PRs #36, #74 and #76 remain outside scope. Earlier checkpoints follow unchanged.
+
+---
+
 # PHDK delivery checkpoint — v2.65.3
 
 Recorded: 2026-10-23. Scope: publish the already-delivered fictional Company Co quality-management corpus following the owner's explicit `push to main` instruction. Baseline main: `67a5ccfcfb3a34dce10eae1790d28e9adefa45b7` / v2.65.2. Candidate branch: `docs/v2.65.3-companyco-sgc-fixtures`; target: canonical `main`.

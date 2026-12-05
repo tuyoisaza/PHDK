@@ -39,6 +39,12 @@ Under the [tabular data exchange standard](TABULAR_DATA_EXCHANGE_STANDARD.md), e
 
 # PHDK UAT Standard
 
+## Scoped post-quantum interoperability acceptance (v4.4.0)
+
+Within an explicitly initiated applicable UAT run, use [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) and the existing cryptographic inventory to select bounded cases for the actual changed boundaries. Record the deployed revision, peers/termination hop, protocol, negotiated key-exchange group, certificate/peer validation, timestamp and sanitized evidence reference. Browser-to-edge success does not establish edge-to-origin, database or outbound API protection; hybrid TLS exchange does not establish post-quantum authentication. Reuse existing evidence when its exact scope and freshness remain valid.
+
+Verify supported-client interoperability, the required-PQC failure path and any expressly allowed compatibility fallback against the recorded policy; classical fallback cannot pass a case that requires PQC. Test rotation or versioned ciphertext compatibility only when changed and safely exercisable with run-owned synthetic material. Never record raw keys, session secrets, real customer records or TLS key logs; do not add endpoints, infrastructure, load tests or provider-setting changes. Mark unavailable permitted observations `UNVERIFIED`/BLOCKED for that case, never infer `PQC_VERIFIED` from source. Outside explicitly authorized UAT this section grants no execution authority.
+
 ## Mandatory UX/UI acceptance
 
 On UI-applicable projects, follow `PHDK_UX_UI.md` and deliver `UX_UI_AUDIT_REPORT.md` in the UAT handoff. Exercise critical user journeys and relevant state, responsive, keyboard/focus, contrast and interaction checks in the authorized UAT browser scope when available; use the `PHDK_DESIGN_SYSTEM.md` motion interaction contract to observe relevant enter/exit, expand/collapse, menu/tab/route switching, modal focus/ARIA, repeated/reversed input and reduced-motion behavior with **before/action/after evidence**. A still screenshot cannot prove transition timing; classify untested required browser evidence BLOCKED/MANUAL. P0/P1 confirmed usability/accessibility failures prevent ACCEPTED. Document in-scope repairs in `UX_UI_REMEDIATION_REPORT.md` and retest affected flows. Brownfield redesigns compare baseline vs target and verify preserved behavior. No browser actions outside permitted UAT/UAT Fix environments.

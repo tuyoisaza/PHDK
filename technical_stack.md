@@ -4,6 +4,11 @@ New interactive products implement `PHDK_ULEDS_STANDARD.md` with first-party eve
 
 # TECHNICAL_STACK.md
 
+## Post-quantum implementation baseline (v4.4.0)
+
+- Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md): **Post-Quantum by Default, Compatibility by Exception**. New implementations MUST enable applicable standardized, maintained and interoperable PQC in the authorized architecture; an inventory or migration plan alone does not satisfy implementation. Existing projects receive compatible repository-owned improvements within their current development mandate, with evidenced, time-bounded exceptions for actual constraints. Use ML-KEM only for supported protocol key establishment, ML-DSA/SLH-DSA only for interoperable signature formats, and authenticated symmetric encryption such as AES-256-GCM where data encryption is required. Preserve OAuth/JWT interoperability, secure password hashing and the existing runtime-major/provider authorization boundaries; no custom cryptographic construction, mandatory new package, proxy or service follows from this baseline.
+- For compatible TLS endpoints use TLS 1.3 with hybrid `X25519MLKEM768` through the maintained runtime/protocol implementation. Map browser-to-edge, edge-to-origin, service-to-service, outbound API and database connections separately. A Node/OpenSSL capability or HTTPS certificate does not prove the negotiated group, and a Railway-managed edge has independent configuration and evidence. Hybrid TLS key exchange does not establish post-quantum certificate authentication. Keep unsupported or unknown hops explicit; never disable peer/certificate verification or silently weaken an enforced PQC requirement.
+
 ## Portfolio standardization and cloud-first rationale (v2.74.0)
 
 **Portfolio-first:** this is PHDK's opinionated, versioned stack baseline for sharing components, packages and learned practices between related projects. Prefer compatible standard-stack solutions and the evidence-based catalog in `PHDK_REUSE_CATALOG_STANDARD.md`; material deviations require explicit project ADRs, and future changes to the baseline are reviewed PHDK releases. Preserve healthy brownfield architecture unless its migration is authorized.

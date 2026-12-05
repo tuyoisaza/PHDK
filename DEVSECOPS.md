@@ -4,6 +4,12 @@
 
 Read `PHDK_TENANT_RISK_STANDARD.md` for every multi-tenant security decision. Mandatory baseline: verified tenant-scoped authorization across all data paths, TLS, appropriate at-rest encryption, protected keys and secrets, audit, backups and denial evidence. Additional per-tenant databases, KMS key boundaries and field-level encryption are consultative recommendations based on exposure, sensitivity and residual risk; document the owner's decision in `TENANT_RISK_ASSESSMENT.md`. Do not incur new costs or mutate providers without authorization. `PHDK_PRODUCTION_VERIFICATION.md` controls permitted runtime verification.
 
+## Post-quantum cryptography (v4.4.0)
+
+[PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) is the shared algorithm, key-lifecycle, migration and evidence contract: **Post-Quantum by Default, Compatibility by Exception**. Implement applicable supported compatible protection within authorized development, prefer maintained native protocol/library implementations and prohibit custom cryptographic combiners. Keep per-hop confidentiality, authentication/signatures and at-rest key protection distinct. AES-256-GCM, correct nonce/key handling, safe password hashing and server-side authorization remain independent requirements; a PQC label replaces none of them.
+
+Reuse the Stack Security Review's single project-owned inventory and current exceptions. Evidence must identify scope/revision/date; native algorithm support, a certificate or a static PASS is not effective PQC verification. Unknown support remains unverified; demonstrated constraints need a responsible owner, bounded review/expiry and next action. Preserve current security gates, provider/key-operation and spending authority, and explicit-only live UAT. Publishing this standard does not configure or migrate downstream products.
+
 
 ## UAT JWT and synthetic identity security boundary
 
