@@ -65,8 +65,8 @@ You have already been briefed on this project through conversation, refinement, 
 
 Your task now is to stop ideating and convert everything you understand about this project into a **Project Handoff to Development Kit (PHDK)** by generating a sequence of separate markdown files.
 
-This kit is not the app.  
-This kit is not source code.  
+This kit is not the app.<br>
+This kit is not source code.<br>
 This kit is not generic development standards.
 
 This kit is the structured project-specific documentation a developer or AI coding agent will use to understand the project and implement its requested scope. Under Auto, the first build task is an internal step when the goal includes more development.
@@ -155,7 +155,7 @@ All project-specific files assume this standard architecture unless I explicitly
 - Deployment only through an existing GitHub-connected pipeline and its configured branch, when deployment is part of the task
 - For an existing Railway target, document repository-root build/start commands for `@repo/web` and `@repo/api`; do not create or configure services
 
-The product brief controls what the product does.  
+The product brief controls what the product does.<br>
 The standards repo controls how the product is built.
 
 `EXECUTION_SCOPE.md` limits the agent to repository code/documentation, git/GitHub, and the existing deployment path. Product features and architecture choices do not authorize the agent to operate browsers, infrastructure, or recurring jobs.

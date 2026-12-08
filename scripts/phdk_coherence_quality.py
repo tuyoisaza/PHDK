@@ -429,4 +429,3 @@ def run_quality_checks(root, errors, sources, policy_path,
                 )
     if not policy_path("PHDK_INTELLIGENT_EXECUTION.md").is_file():
         errors.append("missing universal intelligent execution contract")
-

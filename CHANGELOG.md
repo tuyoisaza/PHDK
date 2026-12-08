@@ -1,3 +1,16 @@
+## v4.4.1 — 2026-12-08
+
+### PATCH — Remove canonical whitespace findings
+
+- Replace Markdown trailing-space hard breaks with explicit `<br>` elements while preserving the rendered line breaks.
+- Remove the extra blank line at EOF from `scripts/phdk_coherence_quality.py`.
+
+### Verification
+
+- `git diff --check` — PASS.
+- `python scripts/phdk_coherence_check.py` — PASS; 157 manifest mappings, static only.
+- Behavioral test suites — NOT RUN under the active local verification restriction.
+
 ## v4.4.0 — 2026-12-05
 
 ### MINOR — Post-Quantum by Default, Compatibility by Exception
