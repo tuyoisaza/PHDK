@@ -3,7 +3,7 @@ repository: tuyoisaza/DomiForecAIst
 repository_url: https://github.com/tuyoisaza/DomiForecAIst
 default_branch: main
 observed_repository_sha: 8c656b7179d046113ddeeea38d4b4f28b7fef9f9
-observed_at_utc: 2026-12-09T22:38:00Z
+observed_at_utc: 2026-12-09T23:08:15Z
 phdk_version: 4.4.1
 phdk_canonical_version: 4.4.1
 phdk_status: CURRENT
@@ -50,4 +50,6 @@ central_status_source: PHDK
 
 Domi main was verified after PR [#209](https://github.com/tuyoisaza/DomiForecAIst/pull/209), merge SHA `8c656b7179d046113ddeeea38d4b4f28b7fef9f9`; web 0.10.47 and API 0.10.14. PHDK sync is VERIFIED at 4.4.1 (157/157 canonical manifest mappings).
 
-`STACK_REVIEW_COVERAGE=PARTIAL` and `STACK_SECURITY_STATUS=GAPS_FOUND`. Source changes add transactional admin audit and guarded synthetic Test-as-role. Runtime behavior remains UNVERIFIED. The API-key remediation source and migration are published; migration execution and stored data state remain UNVERIFIED. Node 26.15.0 was resolved in isolated local validation; deployed Node, Python image/runtime, provider storage, TLS/PQC, and backup controls remain UNVERIFIED. UAT is DEFERRED — OWNER OPT-IN; UAT NOT RUN.
+One bounded GET to `https://domi.odcway.com/health/version` at 2026-12-09T23:06:17Z returned HTTP 200 JSON with `Cache-Control: no-store`, version 0.10.47, PHDK 4.4.1, full commit SHA `8c656b7179d046113ddeeea38d4b4f28b7fef9f9`, and build time `2026-12-09T22:35:33.541Z`. This confirms the responding web artifact only, not all replicas or behavior. One bounded GET to `https://domiapi.odcway.com/health/version` timed out after 12 seconds with zero response bytes; no retry was made and the API serving revision remains UNVERIFIED.
+
+`STACK_REVIEW_COVERAGE=PARTIAL` and `STACK_SECURITY_STATUS=GAPS_FOUND`. Source changes add transactional admin audit and guarded synthetic Test-as-role. Runtime behavior remains UNVERIFIED. The API-key remediation source and migration are published; because the API version endpoint did not respond, startup/migration execution and stored data state remain UNVERIFIED. Node 26.15.0 was resolved in isolated local validation; deployed Node, Python image/runtime, provider storage, TLS/PQC, and backup controls remain UNVERIFIED. UAT is DEFERRED — OWNER OPT-IN; UAT NOT RUN.
