@@ -2,20 +2,20 @@
 repository: tuyoisaza/DomiForecAIst
 repository_url: https://github.com/tuyoisaza/DomiForecAIst
 default_branch: main
-observed_repository_sha: 87ce5313c59add5fa1101cf5558bc79e7a144ea6
-observed_at_utc: 2026-12-08T19:42:13Z
+observed_repository_sha: 4177ac5090d6e189afc33e5debc63cffc2f67f4e
+observed_at_utc: 2026-12-09T15:37:34Z
 phdk_version: 4.4.1
 phdk_canonical_version: 4.4.1
 phdk_status: CURRENT
 tech_stack:
   runtimes:
     - name: node
-      declared: ">=26.14.0 <27 (apps/web/package.json); apps/web/.node-version 26.14.0"
-      resolved: "26.14.0 (isolated validation binary)"
-      deployed: "UNVERIFIED; /health/version confirms the web artifact but does not expose Node; API read timed out"
+      declared: ">=26.15.0 <27 (apps/web/package.json); apps/web/.node-version 26.15.0"
+      resolved: "26.15.0 (isolated validation binary; official SHA-256 recorded in lifecycle evidence)"
+      deployed: "UNVERIFIED; Railpack selection and production service overrides were not inspected"
     - name: python
-      declared: "3.13.18 (apps/api/.python-version); API builder source pin python:3.14.10-slim-bookworm"
-      resolved: "UNVERIFIED (image not built in this run)"
+      declared: "3.13.18 (apps/api/.python-version); project requires >=3.12; builder source tag python:3.14.10-slim-bookworm"
+      resolved: "UNVERIFIED (image not built in this task)"
       deployed: "UNVERIFIED (effective runtime and image digest not observed)"
   frameworks:
     - name: next
@@ -30,9 +30,7 @@ tech_stack:
       resolved: "2.0.51 (apps/api/requirements.txt)"
     - name: pydantic
       resolved: "2.13.4 (apps/api/requirements.txt)"
-  package_managers:
-    - name: npm
-      resolved: "11.19.0; npm ci used with lifecycle scripts disabled"
+  package_managers: []
   data_engines:
     - name: postgresql
       deployed: "UNVERIFIED"
@@ -40,18 +38,16 @@ tech_stack:
     - "apps/api/Dockerfile: python:3.14.10-slim-bookworm source tag; built/deployed digest UNVERIFIED"
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-08T19:42:13Z
-  evidence: "Domi main 87ce5313c59add5fa1101cf5558bc79e7a144ea6; docs/phdk/lifecycle/2026-12-08-local-node26/68-secure/SECURITY_REPORT.md; PHDK_CHECK_REPORT.md"
+  reviewed_at_utc: null
+  evidence: "Domi main 4177ac5090d6e189afc33e5debc63cffc2f67f4e (PR #207); docs/phdk/lifecycle/2026-12-08-local-node26/68-secure/SECURITY_REPORT.md, latest scoped delta"
   findings:
     critical: 0
     high: 0
     medium: 0
-    low: 1
+    low: 0
 central_status_source: PHDK
 ---
 
-DomiForecAIst main was independently verified after PR [#206](https://github.com/tuyoisaza/DomiForecAIst/pull/206), merge SHA `87ce5313c59add5fa1101cf5558bc79e7a144ea6`, web 0.10.43 and API 0.10.12. PHDK 4.4.1 is current against canonical main SHA `5e93403e9425a7c98f431317d56c0145ae985efb`; the official updater and remote vendor gate confirmed 157/157 exact manifest entries and the managed native block.
+DomiForecAIst main was independently verified after PR [#207](https://github.com/tuyoisaza/DomiForecAIst/pull/207), merge SHA `4177ac5090d6e189afc33e5debc63cffc2f67f4e`, web 0.10.44 and API 0.10.13. PHDK 4.4.1 matches the freshly observed canonical PHDK main `61c976b3e0cde1b012c2da7f4617f5d127582bac`; local PHDK coherence passed 157/157.
 
-The bounded web `GET /health/version` returned HTTP 200 with `no-store`, version 0.10.43, PHDK 4.4.1 and the exact current main SHA. The single bounded API request timed out after 8 seconds, so its served revision is UNVERIFIED. The effective deployed Node/Python versions, image digest, TLS and database/backup controls remain UNVERIFIED. Local Node 26.14.0 was verified in isolation; npm audit reported zero advisories and OSV returned no affected result for 64 pinned Python distributions.
-
-Stack review remains PARTIAL. CHK-20261208-007 remains a Low documentation/source-mapping gap in the 210-row CRUD matrix; runtime evidence is unavailable. UAT Prep/UAT/UAT Fix are DEFERRED — OWNER OPT-IN; UAT NOT RUN.
+The API-key source remediation is merged: stored values are hashed, the create flow reveals each new value once, and list/data surfaces redact tokens. The existing Alembic migration was not executed or observed in production; its effective migration state, served revision, Railpack Node selection, TLS, provider storage/backup controls and recovery remain UNVERIFIED. `INTERNAL_API_TOKEN` was not changed. Stack review coverage is PARTIAL and `STACK_SECURITY_STATUS=GAPS_FOUND`; the separate Test-as-role and admin create/delete audit controls remain GAPs without runtime evidence. UAT is DEFERRED — OWNER OPT-IN; UAT NOT RUN.
