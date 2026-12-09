@@ -3,7 +3,7 @@ repository: tuyoisaza/DomiForecAIst
 repository_url: https://github.com/tuyoisaza/DomiForecAIst
 default_branch: main
 observed_repository_sha: 4177ac5090d6e189afc33e5debc63cffc2f67f4e
-observed_at_utc: 2026-12-09T15:37:34Z
+observed_at_utc: 2026-12-09T15:47:05Z
 phdk_version: 4.4.1
 phdk_canonical_version: 4.4.1
 phdk_status: CURRENT
@@ -48,6 +48,6 @@ stack_review:
 central_status_source: PHDK
 ---
 
-DomiForecAIst main was independently verified after PR [#207](https://github.com/tuyoisaza/DomiForecAIst/pull/207), merge SHA `4177ac5090d6e189afc33e5debc63cffc2f67f4e`, web 0.10.44 and API 0.10.13. PHDK 4.4.1 matches the freshly observed canonical PHDK main `61c976b3e0cde1b012c2da7f4617f5d127582bac`; local PHDK coherence passed 157/157.
+DomiForecAIst main was independently verified after PR [#207](https://github.com/tuyoisaza/DomiForecAIst/pull/207), merge SHA `4177ac5090d6e189afc33e5debc63cffc2f67f4e`, web 0.10.44 and API 0.10.13. PHDK 4.4.1 matches the canonical release observed at this snapshot; local PHDK coherence passed 157/157.
 
-The API-key source remediation is merged: stored values are hashed, the create flow reveals each new value once, and list/data surfaces redact tokens. The existing Alembic migration was not executed or observed in production; its effective migration state, served revision, Railpack Node selection, TLS, provider storage/backup controls and recovery remain UNVERIFIED. `INTERNAL_API_TOKEN` was not changed. Stack review coverage is PARTIAL and `STACK_SECURITY_STATUS=GAPS_FOUND`; the separate Test-as-role and admin create/delete audit controls remain GAPs without runtime evidence. UAT is DEFERRED — OWNER OPT-IN; UAT NOT RUN.
+The API-key source remediation is merged: stored values are hashed, the create flow reveals each new value once, and list/data surfaces redact tokens. One bounded public `GET /health/version` per service returned HTTP 200 JSON with `Cache-Control: no-store`: web 0.10.44 and API 0.10.13 both report commit SHA `4177ac5090d6e189afc33e5debc63cffc2f67f4e` (built 2026-12-09 15:35 UTC). This confirms the responding artifact at request time, not all replicas or acceptance. The existing Alembic migration was not verified against database rows; migration effect and data state remain UNVERIFIED. Effective Node/Python runtimes, TLS, provider storage/backup controls and recovery remain UNVERIFIED. `INTERNAL_API_TOKEN` was not changed. Stack review coverage is PARTIAL and `STACK_SECURITY_STATUS=GAPS_FOUND`; Test-as-role and admin create/delete audit controls remain GAPs without runtime evidence. UAT is DEFERRED — OWNER OPT-IN; UAT NOT RUN.
