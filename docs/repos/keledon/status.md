@@ -2,38 +2,38 @@
 repository: tuyoisaza/keledon
 repository_url: https://github.com/tuyoisaza/keledon
 default_branch: main
-observed_repository_sha: b84f68ddfa463d949bf183a64ff687300a147098
-observed_at_utc: 2026-12-10T05:51:16.637892+00:00
+observed_repository_sha: ceb577338c5058c28d6ba7cfd54fce5f20880184
+observed_at_utc: 2026-12-10T06:09:01.231728+00:00
 phdk_version: 5.0.0
 phdk_canonical_version: 5.0.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
     - name: node
-      declared: ">=24.22.1 <25; Docker pins 24.22.1"
+      declared: ">=24.24.0 <25; main Docker pins 24.24.0"
       resolved: UNVERIFIED
       deployed: UNVERIFIED
   frameworks:
-    - "Locks: Nest 11.1.24, Prisma 5.22.0, React 19.2.3, Vite 7.3.7, Electron 44.9.3"
-    - "Legacy RBAC: Nest 10.4.22"
+    - "Locks: API Nest11.1.24, Cloud Nest11.2.12, Prisma5.22.0, Electron44.12.2"
+    - "Legacy RBAC Nest10.4.22; auxiliary Fastify4 ranges without locks"
   package_managers:
-    - "npm lock format 3; build/deployed npm version UNVERIFIED"
+    - "npm lock format3; metadata host npm10.9.8, build/deployed UNVERIFIED"
   data_engines:
-    - "PostgreSQL and Qdrant server versions UNVERIFIED"
+    - "Provider image declarations: PostgreSQL18, floating Qdrant, Speaches0.9.0-rc.3-cpu; actual server revisions UNVERIFIED"
   images:
-    - "Source node:24.22.1-slim/alpine/bookworm and nginx:alpine; digests UNVERIFIED"
+    - "Node24.24.0 slim/alpine; floating nginx:alpine/Python3.11-slim; digests UNVERIFIED"
 stack_review:
   status: FINDINGS
-  reviewed_at_utc: 2026-12-10T05:51:16.637892+00:00
-  evidence: https://github.com/tuyoisaza/keledon/blob/b84f68ddfa463d949bf183a64ff687300a147098/docs/evidence/phdk-upgrade-security-review.v1.md
+  reviewed_at_utc: 2026-12-10T06:09:01.231728+00:00
+  evidence: https://github.com/tuyoisaza/keledon/blob/ceb577338c5058c28d6ba7cfd54fce5f20880184/docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md
   findings:
-    critical: 5
-    high: 62
-    medium: 34
-    low: 10
+    critical: 0
+    high: 22
+    medium: 10
+    low: 1
 central_status_source: PHDK
 ---
 
-PHDK 5.0.0 standards merged in PR #301. Product remains 5.9.2. Review coverage PARTIAL: nine tracked nonhistorical locks queried via npm metadata-only bulk advisory endpoint. Counts above are unique returned advisory candidates, not confirmed reachable application vulnerabilities; Node high findings are additional. Per-version and dev/runtime applicability remains to assess. Node 24.22.1 is below the official 2026-12-09 security floor 24.24.0. No product remediation or security clearance claimed.
+Product5.9.4 published through PR302/303. Compatible Node/ws/cross-spawn maintenance and GCM nonce/tag validation delivered; immutable API/Web version metadata implemented. Counts are unique returned advisory candidates across nine locks, not confirmed reachable vulnerabilities. High tar7 Browser build tooling and tmp0.0.33 legacy tooling findings remain; no installer published. Coverage PARTIAL, security GAPS_FOUND; six categories assessed with unresolved native/auxiliary/OS evidence.
 
-Build OS/native binaries, effective database engines, crypto peer negotiation and deployed revision remain UNVERIFIED. No application tests/build/lint, UAT or provider writes. UAT NOT RUN; owner opt-in. Source-derived versions must not be read as deployment evidence.
+One cryptographic inventory contains28 boundaries:23 UNVERIFIED,5 asymmetric-PQC N/A; no effective PQC claim or invented exception. Toolchain/runtime major migration, key/data migration and provider changes require separate scope. Main source delivery is verified; bounded Web/API version GETs both returned403, deployment UNVERIFIED. No local application tests/build/lint or UAT. UAT NOT RUN.
