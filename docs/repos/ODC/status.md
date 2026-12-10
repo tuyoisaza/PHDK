@@ -2,10 +2,10 @@
 repository: tuyoisaza/ODC
 repository_url: https://github.com/tuyoisaza/ODC
 default_branch: main
-observed_repository_sha: 2210cfdda2708c871978c9c5b26d90d78bd24201
-observed_at_utc: 2026-11-19T10:04:05.431188+00:00
-phdk_version: 4.3.0
-phdk_canonical_version: 4.3.0
+observed_repository_sha: 3b45f549f136b4c358f0b3f11c140bc13a615251
+observed_at_utc: 2026-12-10T07:09:50.892178+00:00
+phdk_version: 5.1.0
+phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -24,21 +24,22 @@ tech_stack:
       declared: 13.0.0
       resolved: "UNVERIFIED"
 stack_review:
-  status: PARTIAL
-  reviewed_at_utc: 2026-11-19T10:04:05.431205+00:00
-  evidence: "ODC PHDK_PREFLIGHT_REPORT.md, Upgrade Force 2026-11-19; declared Python/Pillow official sources reviewed; installed native dependency coverage incomplete"
+  status: FINDINGS
+  reviewed_at_utc: 2026-12-10T07:09:50.892178+00:00
+  evidence: "ODC PHDK_PREFLIGHT_REPORT.md, Upgrade Force 2026-12-10; six categories reviewed, partial native/deployed coverage; HTTP download integrity finding"
   findings:
     critical: 0
     high: 0
-    medium: 0
+    medium: 1
     low: 0
 central_status_source: PHDK
 ---
 
 ## Notes
 
-- Main documentation bundle 0.1.9: https://github.com/tuyoisaza/ODC/pull/75, independently verified merge SHA and 150-resource manifest. Native block verified separately.
-- Canonical source pinned at ff2f2f8f19512ee7e5cb8f5f075e0bddbf64762f (4.3.0).
-- Declared Python 3.14.10 and Pillow 13.0.0 compared with official release/security sources on 2026-11-19. Installed dependencies, native libraries, build and deployment remain UNVERIFIED. Zero finding counts cover only the bounded declaration review, not a full security audit.
-- Official evidence: https://www.python.org/downloads/release/python-31410/ and https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html.
-- Separate ODC web redesign branch is outside this standards-only main delivery. No product migration, UAT or cutover.
+- Standards-only main delivery 0.1.11: https://github.com/tuyoisaza/ODC/pull/77; merged at 3b45f549f136b4c358f0b3f11c140bc13a615251. Canonical source pinned to 2243fcb7ed07114ac455d3dec5c21ad2d12183a0 (5.1.0), 159 manifest resources.
+- STACK_REVIEW_COVERAGE: PARTIAL. STACK_SECURITY_STATUS: GAPS_FOUND. Six review categories and one scoped cryptographic inventory are retained in ODC PHDK_PREFLIGHT_REPORT.md.
+- Python 3.14.10 declared; 3.14.11 maintenance patch recommended. Pillow 13.0.0 declared; bounded OSV query returned no advisories for that tuple on 2026-12-10. Installed/native/build/deployed components remain UNVERIFIED.
+- Medium source finding: public-logo collector accepts HTTP and unrestricted redirect protocols; recommend HTTPS-only retrieval with reviewed compatibility. No exploitation or runtime behavior was tested. Provider/TLS/PQC capabilities unverified.
+- No product remediation, Auto Force, UAT, cutover or dependency installation performed. Separate web redesign remains outside this standards-only delivery.
+- Sources: https://www.python.org/downloads/release/python-31411/ ; https://pillow.readthedocs.io/en/stable/releasenotes/ ; https://api.osv.dev/v1/querybatch .
