@@ -2,10 +2,10 @@
 repository: tuyoisaza/keledon
 repository_url: https://github.com/tuyoisaza/keledon
 default_branch: main
-observed_repository_sha: ea295e4a80c60c4e2986abab9f39503daf29acaa
-observed_at_utc: 2026-12-10T06:30:14.436285+00:00
-phdk_version: 5.0.0
-phdk_canonical_version: 5.0.0
+observed_repository_sha: 5f2261a1d2a66e36999f3be4ca8471930043e449
+observed_at_utc: 2026-12-10T07:09:14.194364+00:00
+phdk_version: 5.1.0
+phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -24,8 +24,8 @@ tech_stack:
     - "Node24.24.0 slim/alpine; floating nginx:alpine/Python3.11-slim; digests UNVERIFIED"
 stack_review:
   status: FINDINGS
-  reviewed_at_utc: 2026-12-10T06:30:14.436285+00:00
-  evidence: https://github.com/tuyoisaza/keledon/blob/ea295e4a80c60c4e2986abab9f39503daf29acaa/docs/phdk/lifecycle/20261209-security-maintenance/MS-SEC-03_REVIEW.md
+  reviewed_at_utc: 2026-12-10T07:09:14.194406+00:00
+  evidence: https://github.com/tuyoisaza/keledon/blob/5f2261a1d2a66e36999f3be4ca8471930043e449/docs/phdk/upgrades/2026-12-10-5.1.0/REVIEW.md
   findings:
     critical: 0
     high: 0
@@ -34,8 +34,8 @@ stack_review:
 central_status_source: PHDK
 ---
 
-Product5.9.5 published through PR305; closure PR306. Explicitly approved packaging/RBAC/AutoBrowse migrations delivered: tar8.1.7, node-gyp13.2.0, asar4.3.4/universal3.0.6, Nest11, maintained CLI editor, Jest30 and Fastify5. Existing Node24.24.0, GCM and artifact-version source maintenance retained. No installer binary published.
+PHDK5.1.0 force-synchronized and published via KELEDON PR307.159 mappings and native managed block verified separately; product remains5.9.5. Owner text and unrelated local work preserved. Fresh registry metadata for12 unchanged locks returns five moderate advisory candidates and no Critical/High candidates; counts are not exploitability or security certification. Whole-product stack coverage PARTIAL; GAPS_FOUND.
 
-Counts are unique returned advisory candidates from all12 tracked nonhistorical locks on2026-12-10, not proven reachable vulnerabilities or security certification. Browser retains a moderate glob7 branch through Squirrel temporary cleanup; unchanged API/Cloud/Agent moderate findings remain. Four migrated graphs returned no advisories. Static/API review and source delivery PASS; actual native/package/production compatibility UNVERIFIED. Whole-product coverage PARTIAL and security GAPS_FOUND.
+The original security goal remains PARTIALLY_DELIVERED. Earlier delivery of the approved packaging/RBAC/AutoBrowse migration does not close the original cumulative objective. Node24.24.0 remains declared; Node26 compatibility assessment/explicit choice is unfinished. One existing crypto inventory retains28 boundaries:23 UNVERIFIED and5 asymmetric-PQC N/A; PQC not implemented or verified. Provider/native/image/data-engine facts remain unverified; historical403 version readbacks are not refreshed by bare Upgrade.
 
-One cryptographic inventory retains28 boundaries,23 UNVERIFIED and5 asymmetric-PQC N/A. No PQC deployment claim or risk exception. The named major migration is now owner-authorized and completed in source; unrelated Node-major/provider/key/data changes remain separately scoped. Web/API bounded version reads returned403; deployment UNVERIFIED. No local application tests/build/lint or UAT. UAT NOT RUN.
+No application source/version/dependencies, local tests/build/lint, UAT, live application probes, provider/key writes or Auto activation in this upgrade. Next boundary: fresh explicit owner consent before Auto Force resumes cumulative security work. Node-major/provider/key decisions remain separate; no silence-based authorization or risk acceptance.
