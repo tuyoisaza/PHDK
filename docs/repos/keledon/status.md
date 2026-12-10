@@ -2,15 +2,15 @@
 repository: tuyoisaza/keledon
 repository_url: https://github.com/tuyoisaza/keledon
 default_branch: main
-observed_repository_sha: 5f2261a1d2a66e36999f3be4ca8471930043e449
-observed_at_utc: 2026-12-10T07:09:14.194364+00:00
+observed_repository_sha: d5e8181b387106346c8056fdb086ebec0c91b65d
+observed_at_utc: 2026-12-10T07:25:52.569309+00:00
 phdk_version: 5.1.0
 phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
     - name: node
-      declared: ">=24.24.0 <25; main Docker pins 24.24.0"
+      declared: ">=26.15.0 <27; Docker pins26.15.0; Debian Bookworm retained"
       resolved: UNVERIFIED
       deployed: UNVERIFIED
   frameworks:
@@ -21,11 +21,11 @@ tech_stack:
   data_engines:
     - "Provider image declarations: PostgreSQL18, floating Qdrant, Speaches0.9.0-rc.3-cpu; actual server revisions UNVERIFIED"
   images:
-    - "Node24.24.0 slim/alpine; floating nginx:alpine/Python3.11-slim; digests UNVERIFIED"
+    - "Node26.15.0 bookworm/bookworm-slim/alpine; floating nginx:alpine/Python3.11-slim; digests UNVERIFIED"
 stack_review:
   status: FINDINGS
-  reviewed_at_utc: 2026-12-10T07:09:14.194406+00:00
-  evidence: https://github.com/tuyoisaza/keledon/blob/5f2261a1d2a66e36999f3be4ca8471930043e449/docs/phdk/upgrades/2026-12-10-5.1.0/REVIEW.md
+  reviewed_at_utc: 2026-12-10T07:25:52.569328+00:00
+  evidence: https://github.com/tuyoisaza/keledon/blob/d5e8181b387106346c8056fdb086ebec0c91b65d/docs/phdk/upgrades/2026-12-10-5.1.0/REVIEW.md
   findings:
     critical: 0
     high: 0
@@ -34,8 +34,10 @@ stack_review:
 central_status_source: PHDK
 ---
 
-PHDK5.1.0 force-synchronized and published via KELEDON PR307.159 mappings and native managed block verified separately; product remains5.9.5. Owner text and unrelated local work preserved. Fresh registry metadata for12 unchanged locks returns five moderate advisory candidates and no Critical/High candidates; counts are not exploitability or security certification. Whole-product stack coverage PARTIAL; GAPS_FOUND.
+PHDK5.1.0 CURRENT. Product5.10.0 source published through KELEDON PR308 (Node26.15.0 and Google strict hybrid TLS), with cumulative state evidence PR309. Owner explicitly approved Node migration. Static12-lock engine/metadata review, changed TypeScript parse, documentation/inventory consistency and source delivery gate PASS. No local application tests/build/lint/typecheck or UAT.
 
-The original security goal remains PARTIALLY_DELIVERED. Earlier delivery of the approved packaging/RBAC/AutoBrowse migration does not close the original cumulative objective. Node24.24.0 remains declared; Node26 compatibility assessment/explicit choice is unfinished. One existing crypto inventory retains28 boundaries:23 UNVERIFIED and5 asymmetric-PQC N/A; PQC not implemented or verified. Provider/native/image/data-engine facts remain unverified; historical403 version readbacks are not refreshed by bare Upgrade.
+Original security goal remains PARTIALLY_DELIVERED: SEC01/03/04 delivered, SEC02 still incomplete. One28-boundary inventory now has1 PQC_IMPLEMENTED (API/Cloud Google text generation),0 PQC_VERIFIED,22 UNVERIFIED and5 asymmetric N/A. TLS1.3/X25519MLKEM768 uses native certificate validation with no classical fallback. No claim of PQ certificate signatures, other-hop coverage or actual negotiation. Source: https://github.com/tuyoisaza/keledon/pull/308 and docs/phdk/lifecycle/20261209-security-maintenance/SESSION_03_REVIEW.md.
 
-No application source/version/dependencies, local tests/build/lint, UAT, live application probes, provider/key writes or Auto activation in this upgrade. Next boundary: fresh explicit owner consent before Auto Force resumes cumulative security work. Node-major/provider/key decisions remain separate; no silence-based authorization or risk acceptance.
+Dependency resolutions unchanged from fresh upgrade query: five unique moderate advisory candidates, no returned High/Critical; not a security certification. Pending moderate major decisions, Python/image/model provenance and peer/key investigations remain visible. STACK_REVIEW_COVERAGE=PARTIAL; STACK_SECURITY_STATUS=GAPS_FOUND.
+
+Bounded API/Web /health/version readbacks returned403. Railway metadata shows old REMOVED/FAILED records, no current source deployment proven. Owner instructed main-only publication and Railway autodeploy; manual recovery declined. No provider/configuration/key/data write, new service or spending operation executed. Deployed Node/product/PQC remain UNVERIFIED.
