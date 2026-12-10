@@ -2,7 +2,7 @@
 repository: tuyoisaza/keledon
 repository_url: https://github.com/tuyoisaza/keledon
 default_branch: main
-observed_repository_sha: d5e8181b387106346c8056fdb086ebec0c91b65d
+observed_repository_sha: 1d0eb62d04aed9e884b51f5f6afc87f37719a9fa
 observed_at_utc: 2026-12-10T07:25:52.569309+00:00
 phdk_version: 5.1.0
 phdk_canonical_version: 5.1.0
@@ -25,7 +25,7 @@ tech_stack:
 stack_review:
   status: FINDINGS
   reviewed_at_utc: 2026-12-10T07:25:52.569328+00:00
-  evidence: https://github.com/tuyoisaza/keledon/blob/d5e8181b387106346c8056fdb086ebec0c91b65d/docs/phdk/upgrades/2026-12-10-5.1.0/REVIEW.md
+  evidence: https://github.com/tuyoisaza/keledon/blob/1d0eb62d04aed9e884b51f5f6afc87f37719a9fa/docs/phdk/lifecycle/20261209-security-maintenance/SESSION_03_REVIEW.md
   findings:
     critical: 0
     high: 0
@@ -34,7 +34,7 @@ stack_review:
 central_status_source: PHDK
 ---
 
-PHDK5.1.0 CURRENT. Product5.10.0 source published through KELEDON PR308 (Node26.15.0 and Google strict hybrid TLS), with cumulative state evidence PR309. Owner explicitly approved Node migration. Static12-lock engine/metadata review, changed TypeScript parse, documentation/inventory consistency and source delivery gate PASS. No local application tests/build/lint/typecheck or UAT.
+PHDK5.1.0 CURRENT. Product5.10.0 source published through KELEDON PR308 (Node26.15.0 and Google strict hybrid TLS), with cumulative state evidence PR309 and owner main-only decision PR310. Owner explicitly approved Node migration. Static12-lock engine/metadata review, changed TypeScript parse, documentation/inventory consistency and source delivery gate PASS. No local application tests/build/lint/typecheck or UAT.
 
 Original security goal remains PARTIALLY_DELIVERED: SEC01/03/04 delivered, SEC02 still incomplete. One28-boundary inventory now has1 PQC_IMPLEMENTED (API/Cloud Google text generation),0 PQC_VERIFIED,22 UNVERIFIED and5 asymmetric N/A. TLS1.3/X25519MLKEM768 uses native certificate validation with no classical fallback. No claim of PQ certificate signatures, other-hop coverage or actual negotiation. Source: https://github.com/tuyoisaza/keledon/pull/308 and docs/phdk/lifecycle/20261209-security-maintenance/SESSION_03_REVIEW.md.
 
