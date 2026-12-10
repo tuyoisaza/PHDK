@@ -2,10 +2,10 @@
 repository: tuyoisaza/XeniaCharis
 repository_url: https://github.com/tuyoisaza/XeniaCharis
 default_branch: main
-observed_repository_sha: aeb53b16b21f39e5456a40b53293a9f7b39803a9
-observed_at_utc: "2026-12-10T05:15:54.380050+00:00"
-phdk_version: "4.4.1"
-phdk_canonical_version: "4.4.1"
+observed_repository_sha: ca6d831131d8d354b876226de4e89fccd2bdc978
+observed_at_utc: "2026-12-10T05:49:29.377674+00:00"
+phdk_version: "5.0.0"
+phdk_canonical_version: "5.0.0"
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -37,8 +37,8 @@ tech_stack:
       declared: "python:3.12-slim-trixie"
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: "2026-12-10T05:15:54.380050+00:00"
-  evidence: https://github.com/tuyoisaza/XeniaCharis/blob/aeb53b16b21f39e5456a40b53293a9f7b39803a9/docs/phdk/lifecycle/20261209-upgrade-441-maintenance/VALIDATION.md
+  reviewed_at_utc: "2026-12-10T05:49:29.377739+00:00"
+  evidence: https://github.com/tuyoisaza/XeniaCharis/blob/ca6d831131d8d354b876226de4e89fccd2bdc978/docs/phdk/lifecycle/20261209-upgrade-500/REVIEW.md
   findings:
     critical: 0
     high: 0
@@ -47,8 +47,8 @@ stack_review:
 central_status_source: PHDK
 ---
 
-PHDK 4.4.1 manifest and managed instructions were verified after PR #443. Compatible tooling maintenance PR #444 delivered product v0.21.5. typescript-eslint 8.75.0 natively resolves minimatch 11.0.12; both prior advisories are removed. Frozen lockfile install with scripts disabled, full web ESLint, source/release/document checks passed. OSV queried 749 resolved npm/PyPI versions with no findings.
+PHDK 5.0.0 published through XeniaCharis PR #446, application metadata v0.21.7. All 158 manifest files and the managed block are subject to remote verification. Fresh 749-package OSV lookup found no advisories; no dependency or application behavior changes.
 
-Coverage remains PARTIAL: effective runtimes, OS/image digests, database engine versions and PQC negotiation are UNVERIFIED. Zero queried advisories is not universal security clearance. Runtime/framework pins and application behavior are unchanged.
+STACK_REVIEW_COVERAGE: PARTIAL. STACK_SECURITY_STATUS: UNVERIFIED. Runtime binaries, image digests, database engines and eight cryptographic boundaries remain unverified. Node 26 compatibility assessment remains incomplete; no major migration or provider change was authorized. Prior minimatch findings were already repaired by PR #444.
 
-Provider readback before the maintenance merge showed successful existing deployments; v0.21.5 deployment was not yet confirmed when this snapshot was prepared. UAT NOT RUN. No provider writes, key changes, database queries or product tests.
+Railway metadata before this standards delivery referenced v0.21.6: one service SUCCESS, two SLEEPING. This is not runtime health or v0.21.7 deployment proof. UAT NOT RUN. Auto Force not activated.
