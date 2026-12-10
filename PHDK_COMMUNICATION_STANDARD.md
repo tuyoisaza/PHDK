@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Report published milestone and whole-goal state separately. Never say next action NONE with unfinished work or invent completion suffixes for a reduced scope. Present nonautomatic standard choices to the owner with recommendation, impact and rollback, rather than burying them in reports. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 Report separately: review coverage, unresolved decisions/actions, published milestone, whole-goal completion, observed deployment and UAT. Never turn missing investigation into a no-change conclusion or a source-delivery PASS into security certification. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).

@@ -24,6 +24,30 @@ def refs(value):
     return isinstance(value, list) and bool(value) and all(text(x) for x in value)
 
 
+def validate_owner_choice(value, claim):
+    """A recommendation is not a question asked or an owner decision."""
+    if not isinstance(value, dict):
+        return ["nonautomatic standard application requires owner_choice"]
+    errors = []
+    status = value.get("status")
+    if status not in ("ASKED", "APPROVED", "DECLINED", "EXCLUDED_BY_OWNER"):
+        errors.append("invalid owner_choice status")
+    for key in ("standard", "recommendation", "impact", "rollback", "next_action"):
+        if not text(value.get(key)):
+            errors.append("owner_choice missing " + key)
+    if not refs(value.get("assessment_evidence")):
+        errors.append("owner_choice requires completed assessment evidence")
+    if status == "ASKED":
+        if not text(value.get("question")) or not text(value.get("question_ref")):
+            errors.append("owner_choice requires actual question and conversation reference")
+    if status in ("APPROVED", "DECLINED", "EXCLUDED_BY_OWNER"):
+        if not text(value.get("owner_source_ref")) or not text(value.get("owner_quote")):
+            errors.append("owner_choice needs actual owner response/exclusion; never infer consent")
+    if claim == "goal" and status == "ASKED":
+        errors.append("unanswered standard-application choice prevents whole-goal completion")
+    return errors
+
+
 def read_inventory(base, relative):
     if not text(relative) or PureWindowsPath(relative).is_absolute():
         raise ValueError("inventory must be a project-relative path")
@@ -48,6 +72,8 @@ def validate_completion(data, base, claim="goal", profile=None):
     actual_profile = data.get("profile")
     if version == "2" and actual_profile not in ("delivery", "security-maintenance"):
         errors.append("missing/invalid completion profile")
+    if data.get("execution_mode") in ("auto", "auto_force") and claim == "goal" and actual_profile != "security-maintenance":
+        errors.append("Auto whole-goal completion requires security-maintenance coverage")
     if profile and actual_profile != profile:
         errors.append("requested profile does not match evidence profile")
     required = data.get("required_commitments")
@@ -120,6 +146,10 @@ def validate_review(review, base, claim):
                 errors.append(f"{name}: external evidence cannot hide independent work")
         if outcome == "OUTSIDE_SCOPE" and not text(row.get("proposal")):
             errors.append(f"{name}: outside-scope decision requires concrete proposal")
+        if outcome == "OUTSIDE_SCOPE" or "owner_choice" in row:
+            errors.extend(f"{name}: {e}" for e in validate_owner_choice(row.get("owner_choice"), claim))
+            if isinstance(row.get("owner_choice"), dict) and row["owner_choice"].get("status") == "APPROVED" and outcome == "OUTSIDE_SCOPE":
+                errors.append(f"{name}: approved standard must be reconciled into authorized work")
         remaining = row.get("remaining_authorized_actions")
         if type(remaining) is not int or remaining < 0:
             errors.append(f"{name}: missing valid remaining_authorized_actions")
@@ -142,6 +172,13 @@ def validate_review(review, base, claim):
                         errors.append(f"runtime major assessment: missing {key}")
                 if not refs(assessment.get("evidence")):
                     errors.append("runtime major assessment: missing evidence")
+                current, target = assessment.get("current_major"), assessment.get("target_major")
+                if type(current) is not int or type(target) is not int or min(current, target) < 1:
+                    errors.append("runtime assessment needs actual current_major and target_major")
+                elif current != target and runtime.get("evaluation") == "COMPLETE":
+                    errors.extend("runtime migration: " + e for e in validate_owner_choice(runtime.get("owner_choice"), claim))
+                    if claim == "goal" and isinstance(runtime.get("owner_choice"), dict) and runtime["owner_choice"].get("status") == "APPROVED":
+                        errors.append("approved runtime migration remains unfinished while current_major differs from target_major")
     crypto = categories.get("cryptography", {})
     if isinstance(crypto, dict) and crypto.get("applicability") == "APPLICABLE":
         try:
@@ -175,6 +212,9 @@ def validate_review(review, base, claim):
                 if action == "OUTSIDE_SCOPE":
                     if row.get("independent_work_complete") is not True or not text(row.get("boundary")) or not text(row.get("proposal")):
                         errors.append(f"{key}: outside-scope action requires boundary and concrete proposal")
+                    errors.extend(f"{key}: {e}" for e in validate_owner_choice(row.get("owner_choice"), claim))
+                    if isinstance(row.get("owner_choice"), dict) and row["owner_choice"].get("status") == "APPROVED":
+                        errors.append(f"{key}: approved crypto action cannot remain outside scope")
                 if boundary["status"] == "PQC_GAP" and action in ("DONE", "NONE"):
                     errors.append(f"{key}: crypto gap cannot be resolved/no-action")
                 if boundary["status"] in ("UNVERIFIED", "PQC_GAP") and action == "EXTERNAL_EVIDENCE":

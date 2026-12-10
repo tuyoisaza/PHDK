@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "phdk_auto_gate.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("phdk_auto_gate", SCRIPT)
 GATE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GATE)
@@ -66,6 +67,7 @@ class AutoContinuityTests(unittest.TestCase):
         data = state()
         data["steps"][0].update(status="done", evidence="actual merge and SHA")
         data["authorization"]["status"] = "completed"
+        data["steps"][0].update(status="done", evidence="Observed prior delivery")
         self.assertEqual(GATE.evaluate(data, "auto_force")["disposition"], "STOPPED")
 
     def test_all_steps_done_but_security_commitment_open_cannot_close(self):
@@ -229,7 +231,21 @@ class AutoContinuityTests(unittest.TestCase):
     def test_completed_record_does_not_reactivate_old_work(self):
         data = state()
         data["authorization"]["status"] = "completed"
+        data["steps"][0].update(status="done", evidence="Observed prior delivery")
         self.assertEqual(GATE.evaluate(data, "auto_force")["disposition"], "STOPPED")
+
+    def test_premature_completion_does_not_discard_pending_work(self):
+        data = state()
+        data["authorization"]["status"] = "completed"
+        result = GATE.evaluate(data, "auto_force")
+        self.assertEqual(result["disposition"], "REPAIR_STATE")
+        self.assertIn("current authorization", result["actions"][0])
+
+    def test_old_incomplete_milestone_prevents_verification_only_exit(self):
+        data = state()
+        data["steps"][0].update(status="done", evidence="Observed latest delivery")
+        data["milestones"] = [{"id": "older-security", "status": "SOURCE_PUBLISHED_SECURITY_EVALUATION_INCOMPLETE"}]
+        self.assertEqual(GATE.evaluate(data, "auto_force")["disposition"], "REPAIR_STATE")
 
     def test_saved_mode_does_not_activate_force_by_itself(self):
         outcome = GATE.evaluate(state(), "auto")

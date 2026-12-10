@@ -118,6 +118,19 @@ class SelfCoherenceTest(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("missing completion companion", proc.stderr)
 
+    def test_missing_continuity_companion_is_rejected(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "phdk-standards"
+            root.mkdir()
+            for source, destination in mappings():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / source, target)
+            (root / "scripts/phdk_continuity_validate.py").unlink()
+            proc = run_checker(root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("missing completion companion", proc.stderr)
+
     def test_crypto_route_outside_managed_block_is_insufficient(self):
         with TemporaryDirectory() as temp:
             root = Path(temp) / "phdk-standards"

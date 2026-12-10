@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from phdk_security_coverage import validate_completion
+from phdk_continuity_validate import validate_continuity
 from phdk_crypto_validate import _unique_object, _reject_non_json_number
 from pathlib import Path, PureWindowsPath
 
@@ -52,6 +53,7 @@ def main():
     )
     ap.add_argument("--claim", choices=("delivery", "goal"), default="goal")
     ap.add_argument("--profile", choices=("delivery", "security-maintenance"))
+    ap.add_argument("--auto-state", help="Run state path relative to the evidence directory")
     args = ap.parse_args()
     errors = []
     try:
@@ -66,6 +68,9 @@ def main():
 
     errors.extend(validate_completion(data, Path(args.evidence).resolve().parent,
                                       args.claim, args.profile))
+
+    errors.extend(validate_continuity(data, Path(args.evidence).resolve().parent,
+                                      args.claim, git, args.auto_state))
 
     for key in (
         "goal",

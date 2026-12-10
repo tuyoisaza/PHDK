@@ -5,6 +5,8 @@ Local standard-library only: no network, shell, GitHub review lookup or state wr
 Missing bookkeeping calls for internal repair, not a new owner approval.
 """
 
+from phdk_continuity_validate import state_findings
+
 import argparse
 import json
 import sys
@@ -64,6 +66,8 @@ def validate(state, mode):
     errors = []
     if not isinstance(state, dict):
         return ["state must be an object"]
+    continuity_errors, _ = state_findings(state)
+    errors.extend(continuity_errors)
     if not choice(mode, MODES):
         errors.append("current mode must be auto or auto_force")
     if type(state.get("schema_version")) is not int or state["schema_version"] != 1:
@@ -312,7 +316,7 @@ def evaluate(state, mode, now=None):
     if choice(status, {"paused", "revoked"}):
         return result(
             "STOPPED",
-            ["Honor the recorded user stop while reconciling with the live instruction."],
+            ["Honor the recorded user stop; reconcile bookkeeping only, without restarting work."],
             status=status, state_errors=validate(state, mode),
         )
     errors = validate(state, mode)
@@ -344,7 +348,8 @@ def evaluate(state, mode, now=None):
         "review_disposition": "NON_BLOCKING_BY_MODE" if ignored else "NONE",
     }
     if not pending:
-        remaining = state.get("unresolved_commitments", [])
+        _, continuity_pending = state_findings(state)
+        remaining = state.get("unresolved_commitments", []) + continuity_pending
         if remaining:
             return result(
                 "REPAIR_STATE",

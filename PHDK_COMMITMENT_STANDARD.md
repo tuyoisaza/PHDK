@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Keep original and added commitments until DONE or explicit owner removal with traceable evidence. A later approval is not an implicit replacement of the earlier mandate; reconcile the pinned baseline, milestones and final cumulative IDs. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 Link security obligations to the confirmed baseline, category coverage and cryptographic boundary IDs. An assessment-only obligation may finish with a concrete outside-scope recommendation; an authorized implementation cannot be silently recategorized to finish it. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).

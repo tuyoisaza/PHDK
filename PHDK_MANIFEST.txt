@@ -168,3 +168,4 @@ examples/cryptography/node-tls-profile.mjs | examples/cryptography/node-tls-prof
 examples/cryptography/openssl-hybrid.cnf | examples/cryptography/openssl-hybrid.cnf
 
 scripts/phdk_security_coverage.py | scripts/phdk_security_coverage.py
+scripts/phdk_continuity_validate.py | scripts/phdk_continuity_validate.py

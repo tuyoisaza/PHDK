@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Scope extensions accumulate; do not close the last migration while earlier milestones remain incomplete. Ask one concrete owner choice for assessed nonautomatic standards such as Node major migration; reuse actual approvals/exclusions and continue independent work. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 Auto/Force final security closure requires the security-maintenance profile. Publish independent finished milestones without closing an incomplete goal. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).

@@ -1,3 +1,17 @@
+## v5.1.0 — 2026-12-10
+
+### MINOR — Cumulative scope proof and nonautomatic standard choices
+
+- Cross-check Auto closure against a pinned ancestor AUTO_STATE, cumulative commitments, append-only owner scope changes and preserved milestone mappings. Reject custom completion suffixes and missing next actions while prior work remains.
+- Separate milestone publication from whole-goal completion; explicit owner reductions retain history. Non-Auto evidence v2 remains compatible.
+- Require completed assessments and concrete owner choices for nonautomatic standards such as Node major migration; reuse actual approvals/exclusions, reject unanswered choices at whole-goal closure and keep dependent work unauthorized until approval.
+- Ship the continuity companion atomically; reconcile Auto, Secure, Plan, Check, Upgrade, commitments, communication and managed routes. No automatic downstream updates, major migration, UAT, provider/key operations or risk acceptance.
+
+### Verification
+
+- 121 focused offline regression cases passed; canonical and installed coherence passed with 159 mappings.
+- Assistant source/diff review and whitespace checks passed; no downstream application or UAT executed.
+
 ## v5.0.0 — 2026-12-09
 
 ### MAJOR — Evidence-bounded security closure

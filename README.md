@@ -1,3 +1,5 @@
+**Cumulative closure and owner choices (v5.1.0):** [Auto continuity](PHDK_AUTO_CONTINUITY.md) preserves original and added commitments; [completion proof](PHDK_COMPLETION_GATE.md) cross-checks a pinned Git baseline so a finished subtask cannot hide earlier work. [Secure](PHDK_SECURE.md) requires a concrete owner question after assessing nonautomatic standards such as Node major migration, while reusing existing explicit decisions. No automatic migration, UAT or downstream rollout.
+
 **Evidence-bounded security closure (v5.0.0):** [Secure](PHDK_SECURE.md) maps six review categories and all cryptographic boundaries to existing commitments. [Completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2) rejects omitted evaluations and unresolved authorized work, while separating partial publication from goal completion and deferred external verification. No automatic migrations, UAT or downstream adoption.
 
 **Post-Quantum by Default (v4.4.0):** [PHDK cryptography](PHDK_CRYPTOGRAPHY_STANDARD.md) requires actual supported, maintained and interoperable PQC in applicable authorized implementations, with evidence-backed compatibility exceptions. Prefer native TLS 1.3 / X25519MLKEM768; track each termination boundary and distinguish configured capability from effective protection and authentication. Reuse one project-owned inventory across Plan/Auto/Secure/Check/Upgrade. Includes [native reference configurations](examples/cryptography/README.md), a versioned schema and an offline evidence-consistency validator. No new command, provider, automatic UAT or downstream migration; publishing this standard does not claim any existing product is PQC-protected.
@@ -35,7 +37,7 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v5.0.0**
+**Version v5.1.0**
 
 **v3 self-hosting:** PHDK now checks its own 600-line Python limit before distribution. The static coherence checker is modular, with three manifest-vendored scripts and canonical/installed-layout regression fixtures; no downstream Git hook exemption is required. See [the release audit](docs/audits/phdk-v3.0.0-coherence-2026-11-07.md). The separate private PHDK-Modules repository currently has an **empty module catalog**, so it is not yet a source of installable, tested modules.
 

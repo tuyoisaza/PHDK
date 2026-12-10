@@ -1,3 +1,16 @@
+## Nonautomatic standard-application decisions (v5.1.0)
+
+Complete the applicable assessment before asking whether to apply a standard that is not automatically authorized. Ask one concrete unresolved question at a time with the recommended option, impact and rollback, and retain its actual conversation reference. Existing explicit owner approval/exclusion is sufficient and must not trigger a repeat question. Node major changes remain opt-in: no automatic migration and no silent omission of its assessment or owner choice. PQC/provider/key changes retain actual boundaries; absent support evidence requires investigation rather than invented risk acceptance.
+
+An OUTSIDE_SCOPE category or crypto action records `owner_choice`. An applicable completed Node assessment also records `current_major` and `target_major` as positive integers; when they differ it requires `owner_choice`, even if the agent recommended keeping the old version. The record has:
+
+- `status: ASKED | APPROVED | DECLINED | EXCLUDED_BY_OWNER`.
+- `standard`, concrete `recommendation`, `impact`, `rollback`, `next_action`, and nonempty `assessment_evidence` references.
+- ASKED requires the actual `question` and `question_ref` pointing to where it was presented. Draft wording in a report is not a question delivered to the owner. No answer remains ASKED, never consent.
+- APPROVED, DECLINED and EXCLUDED_BY_OWNER require the actual `owner_source_ref` and `owner_quote`. Direct existing instructions can supply that evidence without a fabricated prior question. A request to apply a standard is not a blanket approval of keys, spending or provider changes. A generic PHDK rule forbidding automatic major migration is NOT an owner exclusion: it requires the assessed question, not EXCLUDED_BY_OWNER.
+
+An unanswered choice blocks whole-goal closure, not safe independent publication. APPROVED work cannot remain OUTSIDE_SCOPE; map it into the cumulative mandate, implement it within authorization and refresh coverage. A Node migration approved but still on the earlier major is unfinished. DECLINED/EXCLUDED_BY_OWNER can dispose only of the specific nonautomatic action; preserve completed evaluation, other commitments and any separate risk decision. Missing UAT never turns an implementation into verified runtime protection.
+
 ## Evidence-bounded security completion (v5.0.0)
 
 The Stack Security Review creates its applicable obligations before remediation. Reuse the current commitment ledger, security report and **one** cryptographic inventory; do not create parallel inventories. Record all six categories: `runtime`, `dependencies`, `frameworks_native`, `build_images`, `data_engines`, `cryptography`. Each category enumerates the actual services/components/environments in its evidence, or gives a source-backed NOT_APPLICABLE rationale. The reviewer reconciles this scope against repository manifests, locks, build declarations, architecture and the initial confirmed commitments; a self-selected short checklist is insufficient.

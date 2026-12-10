@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Preserve earlier commitments when extending a plan. Record an explicit owner reduction separately; evaluate nonautomatic standards and prepare concrete owner choices rather than silently excluding them. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## v4.2.0 — Plan the ULEDS/🤖 continuous improvement baseline
 
 For every new interactive product, include actual, tested application work to implement `PHDK_ULEDS_STANDARD.md` (four event channels and contract), `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` (shared `vX.Y.Z [clipboard] [trash] [🤖]` widget, support chat and contextual component selection) and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` (persisted incidents/requests/decisions). Use existing approved storage, minimize payloads/cost, design RBAC/tenant/sensitive-form exclusions and retention/erasure, stable component IDs, support fallback without paid LLM, schema migration strategy and hermetic tests. `PHDK_HEAL_STANDARD.md` is an owner-invoked analysis/plan only and not a reason to provision or execute code. For brownfield projects create an owner-authorized scoped milestone; no automatic downstream updates.
