@@ -1,3 +1,9 @@
+# PHDK coherence report — v5.1.0
+
+2026-12-10: 121 focused offline cases passed, including cumulative continuity, owner choices, Auto/Design, source delivery and canonical/installed coherence. Manifest: 159 mappings. No automatic major migration, provider/UAT authority, owner-stop waiver or downstream adoption. [Scope and limitations](docs/verification/v5.1.0-cumulative-completion.md).
+
+---
+
 # PHDK coherence report — v5.0.0
 
 2026-12-09: canonical and installed layouts passed, including absent completion companion rejection; 158 mappings. The 59 focused offline regression checks passed. Secure, Auto/Continuity, Upgrade/Preflight, Check, cryptography, commitments, communication, agent/native routes and evidence v2 are aligned. Evidence consistency is not source authenticity, product compliance, deployed protection or UAT. See [release coverage](docs/verification/v5.0.0-security-completion.md).

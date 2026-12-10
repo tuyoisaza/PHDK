@@ -1,3 +1,7 @@
+## v5.1.0 — Cumulative mandate and standard-application choices
+
+Extend Auto schema-v1 and completion evidence-v2 with the pinned scope baseline, append-only owner scope events, cumulative commitments and separate milestone/goal states. Require an assessed concrete owner choice for nonautomatic standards; preserve actual prior approvals, exclusions, stops and UAT/provider boundaries. Atomically distribute the continuity validator with Auto/completion, reconcile routing and validate original-scope omissions and silent nonadoption. Non-Auto v2 delivery remains compatible; no other repository is changed.
+
 ## v5.0.0 — Evidence-bounded security completion
 
 Reconcile Secure, Auto/Continuity, Upgrade/Preflight, Check, cryptography, commitments, communication and managed routes with completion evidence v2. Ship the offline coverage companion atomically; reject omitted categories, commitments and boundary assessments while preserving scoped partial delivery, current authorization and external-verification limits. Legacy v1 proves publication only with an explicit delivery claim. No downstream changes, automatic UAT, major migration or provider operations.

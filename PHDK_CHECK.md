@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Audit the pinned scope baseline, cumulative commitments, preserved milestone mappings and actual standard-application question/answer evidence. Bare Check remains audit-only; recorded approval is not automatic risk acceptance. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 Audit the six-category coverage, major-runtime assessment and every cryptographic boundary against actual source. Report omitted evaluations; bare Check remains audit-only and check --fix retains its existing bounded authorization. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).

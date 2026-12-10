@@ -2,10 +2,12 @@
 import copy
 import importlib.util
 import unittest
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "phdk_auto_gate.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("phdk_design_gate_subject", SCRIPT)
 GATE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GATE)
@@ -21,6 +23,10 @@ def design_state(mode="auto"):
             "source_ref": "synthetic-current-message", "instruction": f"PHDK {mode}",
             "scope": ["Requested interface and normal delivery"], "restrictions": [], "status": "active"
         },
+        "delivery_watch": {"window_started_at": datetime.now(timezone.utc).isoformat(),
+                           "active_minutes_before_session": 0, "active_milestones": ["MS-001"],
+                           "product_files_pending": 0, "standards_files_pending": 0,
+                           "nonprogress_cycles": 0, "observed_source": "synthetic git snapshot"},
         "completion_criteria": ["Selected interface implemented and delivered"],
         "steps": [
             {"id": "design", "kind": "work", "status": "blocked", "action": "Finalize design",

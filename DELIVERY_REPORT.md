@@ -1,3 +1,7 @@
+# v5.1.0 cumulative completion delivery checkpoint
+
+See [scope, owner-choice coverage and validation](docs/verification/v5.1.0-cumulative-completion.md). Checks passed; publication is pending at this source checkpoint. Final readback is retained in the PR and private Git evidence directory.
+
 # v5.0.0 security-completion delivery checkpoint
 
 See [scoped coverage, validation and delivery evidence](docs/verification/v5.0.0-security-completion.md). Source checks passed; this pre-merge record does not assert publication. Final proof is retained in the PR and private Git directory as documented there.

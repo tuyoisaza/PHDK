@@ -15,6 +15,10 @@ description: >-
   nonhermetic app/server/browser/provider tests, Docker, new environments or external infrastructure administration.
 ---
 
+## Cumulative closure and nonautomatic standards (v5.1.0)
+
+Apply `PHDK_AUTO_CONTINUITY.md`, `PHDK_COMPLETION_GATE.md` and `PHDK_SECURE.md`: preserve original and added commitments, require explicit owner evidence for reductions, cross-check a pinned prior AUTO_STATE against final evidence, and separate milestone publication from goal completion. After assessment, ask one concrete choice for a nonautomatic standard such as Node major migration; reuse existing owner decisions, never infer approval or omit the question. Continue independent work and preserve real stops, permissions and UAT boundaries.
+
 ## Security completion coverage (v5.0.0)
 
 Apply `PHDK_SECURE.md` evidence-bounded coverage and `PHDK_COMPLETION_GATE.md` evidence v2 for whole-goal closure. Review all six categories, major-runtime compatibility and every cryptographic boundary; implement authorized compatible fixes, retain incomplete evaluations and separate milestone delivery from goal completion. Do not infer migration, provider, spending or UAT permission.

@@ -8,7 +8,7 @@ def run_quality_checks(root, errors, sources, policy_path,
                        transition_reference, native_hook_reference,
                        has_hook_trigger):
     for companion in ("scripts/phdk_completion_gate.py", "scripts/phdk_security_coverage.py",
-                      "scripts/phdk_crypto_validate.py"):
+                      "scripts/phdk_crypto_validate.py", "scripts/phdk_continuity_validate.py"):
         if companion not in sources or not policy_path(companion).is_file():
             errors.append("missing completion companion: " + companion)
     for route in ("PHDK_SECURE.md", "PHDK_AUTO.md", "PHDK_AUTO_CONTINUITY.md",
@@ -18,6 +18,17 @@ def run_quality_checks(root, errors, sources, policy_path,
         path = policy_path(route)
         if path.is_file() and "PHDK_COMPLETION_GATE.md" not in path.read_text(encoding="utf-8"):
             errors.append("missing security completion route: " + route)
+    for route, required in (
+        ("PHDK_AUTO_CONTINUITY.md", ("scope_ledger.initial_commitments", "goal_status", "owner_choice")),
+        ("PHDK_COMPLETION_GATE.md", ("baseline_commit", "--auto-state", "execution_mode")),
+        ("PHDK_SECURE.md", ("question_ref", "EXCLUDED_BY_OWNER", "current_major")),
+    ):
+        path = policy_path(route)
+        if path.is_file():
+            content = path.read_text(encoding="utf-8")
+            for token in required:
+                if token not in content:
+                    errors.append(f"{route}: missing cumulative closure/owner choice {token}")
     # Stack review routing is an instruction contract, not an advisory scanner.
     # These guards never establish security clearance or deployed-version evidence.
     stack_reference = "PHDK_SECURE.md#stack-security-review"

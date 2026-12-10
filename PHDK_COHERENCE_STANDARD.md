@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+Ship phdk_continuity_validate.py atomically with the completion checker and Auto advisor. Validate cumulative scope, owner reductions, milestone/goal separation and assessed standard-application choices in canonical and installed layouts. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 Ship the completion checker and both companion validators atomically. Check security coverage routing, rejection of incomplete/contradictory records, source/installed layouts and preservation of optional UAT and scoped authority. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).

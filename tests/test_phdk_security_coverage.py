@@ -93,6 +93,10 @@ class CoverageTests(unittest.TestCase):
         row.update(disposition="OUTSIDE_SCOPE", independent_work_complete=True, boundary="major migration not authorized")
         self.assertTrue(self.errors())
         row["proposal"] = "Evaluate-only goal satisfied; propose approved upgrade with rollback"
+        row["owner_choice"] = dict(status="EXCLUDED_BY_OWNER", standard="runtime major",
+            recommendation="Keep current supported major", impact="No migration", rollback="No change",
+            next_action="None within explicit exclusion", assessment_evidence=["source assessment"],
+            owner_source_ref="synthetic owner message", owner_quote="Do not migrate runtime major")
         self.assertEqual(self.errors(), [])
 
     def test_legacy_only_proves_delivery(self):

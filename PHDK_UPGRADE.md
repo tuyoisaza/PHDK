@@ -1,3 +1,7 @@
+## Cumulative scope and owner choices (v5.1.0)
+
+After authorized Auto entry, carry the original mandate and all additions into the continuity proof; assess and ask about nonautomatic standards without inferring major-migration consent. The separate post-upgrade Auto entry consent remains unchanged. Follow [Auto continuity](PHDK_AUTO_CONTINUITY.md#cumulative-mandate-and-standard-application-choices-v510), [completion proof](PHDK_COMPLETION_GATE.md#cumulative-auto-completion-proof-v510) and [Secure choices](PHDK_SECURE.md#nonautomatic-standard-application-decisions-v510).
+
 ## Security coverage and truthful closure (v5.0.0)
 
 The upgrade report retains all six review categories and missing evaluations. Standards publication may finish independently; an unfinished Stack Security Review is not a completed upgrade review. Preserve current explicit owner authorization when resolving instruction precedence; copying newer defaults neither revokes that authorization nor creates Auto consent. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
