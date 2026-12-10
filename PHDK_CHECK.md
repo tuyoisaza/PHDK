@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Audit the six-category coverage, major-runtime assessment and every cryptographic boundary against actual source. Report omitted evaluations; bare Check remains audit-only and check --fix retains its existing bounded authorization. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## v4.3.0 — Juleth microphone dictation source audit
 
 For authorized Juleth implementations in interactive products, review `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` compliance: an in-drawer microphone button alongside editable typed text, browser support/secure-context detection, explicit start/permission, visible listening/stop/cancel, editable transcript, no automatic submit, honest unsupported/denied fallback, no app-side raw audio persistence and disclosure of possible remote browser speech processing. Check source, hermetic tests and privacy/RBAC evidence without executing a live microphone/browser test. Record unavailable runtime evidence as UAT NOT RUN/UNVERIFIED; an unapproved brownfield adoption remains ADOPTION_NOT_AUTHORIZED, not an excuse to mutate other products.

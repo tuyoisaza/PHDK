@@ -1,3 +1,9 @@
+# PHDK coherence report — v5.0.0
+
+2026-12-09: canonical and installed layouts passed, including absent completion companion rejection; 158 mappings. The 59 focused offline regression checks passed. Secure, Auto/Continuity, Upgrade/Preflight, Check, cryptography, commitments, communication, agent/native routes and evidence v2 are aligned. Evidence consistency is not source authenticity, product compliance, deployed protection or UAT. See [release coverage](docs/verification/v5.0.0-security-completion.md).
+
+---
+
 # PHDK coherence report — v2.87.0
 
 Reviewed 2026-11-07 against v2.86.0 at `a0decc4260f3d02e8a72d2d7aca68b6abd2ae6b8`. The matrix now evaluates template download, format-specific import and populated export separately for each applicable resource, role and surface. UAT supplies its own files and keeps a template defect open while independently testing the importer.

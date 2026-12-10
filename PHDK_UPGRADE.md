@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+The upgrade report retains all six review categories and missing evaluations. Standards publication may finish independently; an unfinished Stack Security Review is not a completed upgrade review. Preserve current explicit owner authorization when resolving instruction precedence; copying newer defaults neither revokes that authorization nor creates Auto consent. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## PHDK 3.0 — atomic coherence-checker vendoring
 
 A v3 standards snapshot must install the three-file PHDK coherence checker together: `scripts/phdk_coherence_check.py`, `scripts/phdk_coherence_routing.py` and `scripts/phdk_coherence_quality.py`. A single-file copy is an incomplete installation and fails closed. Verify the installed-layout manifest and the 600-line Python source limit; never suppress the downstream project's independent hook to hide an upstream PHDK violation. Preserve owner text, independent security controls and all existing permissions. This static check grants no runtime/UAT or new provider authority.

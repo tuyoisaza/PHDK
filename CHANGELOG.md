@@ -1,3 +1,17 @@
+## v5.0.0 — 2026-12-09
+
+### MAJOR — Evidence-bounded security closure
+
+- Add six-category security coverage, explicit runtime-major assessment and cross-checks against the existing cryptographic inventory and commitment baseline.
+- Separate goal completion from partial delivery; reject omitted/incomplete evaluations, unresolved authorized work and unsupported negative conclusions. Retain bounded external uncertainty without requiring optional UAT.
+- Distribute the completion companion and reconcile Secure, Auto, Upgrade, Check, commitments, communication and native routing.
+- Evidence v2 is required for new goal claims; historical v1 remains usable with `--claim delivery`. No downstream migration, provider changes or security-certification claim.
+
+### Verification
+
+- 59 focused offline regression checks passed; canonical and installed-layout coherence passed (158 manifest mappings).
+- Source/diff review and whitespace checks passed; no downstream application or UAT executed.
+
 ## v4.4.1 — 2026-12-08
 
 ### PATCH — Remove canonical whitespace findings

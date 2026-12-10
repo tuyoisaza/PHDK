@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Initialize/reuse the six-category coverage and map discovered security obligations to existing commitments. No new implementation permission follows from this review. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## v4.2.0 — Read-only Heal Preflight
 
 For explicit `PHDK heal` / `PHDK heal --diagnose`, use a fast no-write installation and data-access inventory before applying `PHDK_HEAL_STANDARD.md`, `PHDK_ULEDS_STANDARD.md`, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md`. Do not run updater/Stack Security Review/Auto, create a worktree, fetch personal data, connect to providers or mutate task state merely to orient a read-only plan. Separately explicit `PHDK heal --plan` can follow the ordinary authorized document workflow, but never becomes product implementation/UAT.

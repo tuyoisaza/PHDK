@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Map every existing inventory boundary to the shared completion coverage. Investigate both peers and alternatives before claiming no compatible change; UNVERIFIED is not a compatibility exception. Known authorized gaps remain unfinished even when UAT is deferred. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 # PHDK Cryptography Standard
 
 ## Contract — Post-Quantum by Default, Compatibility by Exception

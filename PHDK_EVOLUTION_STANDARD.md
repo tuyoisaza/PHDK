@@ -1,3 +1,7 @@
+## v5.0.0 — Evidence-bounded security completion
+
+Reconcile Secure, Auto/Continuity, Upgrade/Preflight, Check, cryptography, commitments, communication and managed routes with completion evidence v2. Ship the offline coverage companion atomically; reject omitted categories, commitments and boundary assessments while preserving scoped partial delivery, current authorization and external-verification limits. Legacy v1 proves publication only with an explicit delivery claim. No downstream changes, automatic UAT, major migration or provider operations.
+
 ## v4.4.0 — Implement supported post-quantum cryptography by default
 
 Distribute `PHDK_CRYPTOGRAPHY_STANDARD.md`, its inventory schema/validator and native configuration examples. Applicable authorized new work and compatible repository-owned improvements implement supported standardized PQC, rather than stopping at readiness. Reuse one project-owned inventory with distinct per-hop confidentiality/authentication evidence, six honest statuses and owned expiring compatibility exceptions. Reconcile Plan/Auto/Secure/Check/Upgrade/Preflight, stack, tenancy/DB, testing/UAT, Help, managed entrypoints, manifest and release metadata; test canonical/installed distribution and rejection of false protection claims. No new command, stage, provider, spend, automatic UAT or downstream migration. Existing post-Upgrade Auto consent and all actual controls remain binding.

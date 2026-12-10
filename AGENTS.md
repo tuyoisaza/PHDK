@@ -1,3 +1,7 @@
+## Security completion coverage (v5.0.0)
+
+Apply `PHDK_SECURE.md` evidence-bounded coverage and `PHDK_COMPLETION_GATE.md` evidence v2 for whole-goal closure. Review all six categories, major-runtime compatibility and every cryptographic boundary; implement authorized compatible fixes, retain incomplete evaluations and separate milestone delivery from goal completion. Do not infer migration, provider, spending or UAT permission.
+
 ## Post-quantum implementation (v4.4.0)
 
 For applicable architecture, implementation and security review, load `PHDK_CRYPTOGRAPHY_STANDARD.md`. **Post-Quantum by Default, Compatibility by Exception:** implement supported, maintained, interoperable PQC within the current authorized goal; readiness alone is not completion. Reuse one project-owned inventory in the Stack Security Review; keep every TLS hop and signature/authentication purpose separate. `PQC_IMPLEMENTED` is not `PQC_VERIFIED`; unknown provider support stays `UNVERIFIED`, and exceptions require evidence, owner, review date and remediation. Preserve post-Upgrade Auto consent, existing owner/provider boundaries and explicit-only UAT. Offline validation never proves deployed protection.
