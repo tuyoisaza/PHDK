@@ -7,6 +7,17 @@ import re
 def run_quality_checks(root, errors, sources, policy_path,
                        transition_reference, native_hook_reference,
                        has_hook_trigger):
+    for companion in ("scripts/phdk_completion_gate.py", "scripts/phdk_security_coverage.py",
+                      "scripts/phdk_crypto_validate.py"):
+        if companion not in sources or not policy_path(companion).is_file():
+            errors.append("missing completion companion: " + companion)
+    for route in ("PHDK_SECURE.md", "PHDK_AUTO.md", "PHDK_AUTO_CONTINUITY.md",
+                  "PHDK_CHECK.md", "PHDK_UPGRADE.md", "PHDK_PREFLIGHT.md",
+                  "PHDK_COMMITMENT_STANDARD.md", "PHDK_COMMUNICATION_STANDARD.md",
+                  "PHDK_CRYPTOGRAPHY_STANDARD.md"):
+        path = policy_path(route)
+        if path.is_file() and "PHDK_COMPLETION_GATE.md" not in path.read_text(encoding="utf-8"):
+            errors.append("missing security completion route: " + route)
     # Stack review routing is an instruction contract, not an advisory scanner.
     # These guards never establish security clearance or deployed-version evidence.
     stack_reference = "PHDK_SECURE.md#stack-security-review"

@@ -1,3 +1,7 @@
+# v5.0.0 security-completion delivery checkpoint
+
+See [scoped coverage, validation and delivery evidence](docs/verification/v5.0.0-security-completion.md). Source checks passed; this pre-merge record does not assert publication. Final proof is retained in the PR and private Git directory as documented there.
+
 # PHDK delivery checkpoint — v4.4.0
 
 Recorded: 2026-12-05. Scope: implement and publish the owner's approved PHDK post-quantum standard with a MINOR version bump. Baseline main: `68d66649172838ac40b789e09eea6c7224c2482c` / v4.3.0. Candidate: `phdk/v4.4.0/post-quantum-default` → canonical `main`.

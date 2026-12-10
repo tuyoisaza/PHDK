@@ -1,3 +1,5 @@
+**Evidence-bounded security closure (v5.0.0):** [Secure](PHDK_SECURE.md) maps six review categories and all cryptographic boundaries to existing commitments. [Completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2) rejects omitted evaluations and unresolved authorized work, while separating partial publication from goal completion and deferred external verification. No automatic migrations, UAT or downstream adoption.
+
 **Post-Quantum by Default (v4.4.0):** [PHDK cryptography](PHDK_CRYPTOGRAPHY_STANDARD.md) requires actual supported, maintained and interoperable PQC in applicable authorized implementations, with evidence-backed compatibility exceptions. Prefer native TLS 1.3 / X25519MLKEM768; track each termination boundary and distinguish configured capability from effective protection and authentication. Reuse one project-owned inventory across Plan/Auto/Secure/Check/Upgrade. Includes [native reference configurations](examples/cryptography/README.md), a versioned schema and an offline evidence-consistency validator. No new command, provider, automatic UAT or downstream migration; publishing this standard does not claim any existing product is PQC-protected.
 
 **Juleth voice input (v4.3.0):** Every new interactive PHDK product with the 🤖 Continuous Improvement drawer includes **microphone dictation** alongside typing inside the support composer, with browser/permission detection, editable transcript, manual submission, transparent privacy disclosure and typed-text fallback. The shared four-element top-left widget does not change. Browser speech can use a remote provider; PHDK does not store raw audio or mandate a paid AI service. Existing apps adopt only through a separately authorized implementation; this standards release is not a deployed bot. [Support contract](PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md).
@@ -33,7 +35,7 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v4.4.1**
+**Version v5.0.0**
 
 **v3 self-hosting:** PHDK now checks its own 600-line Python limit before distribution. The static coherence checker is modular, with three manifest-vendored scripts and canonical/installed-layout regression fixtures; no downstream Git hook exemption is required. See [the release audit](docs/audits/phdk-v3.0.0-coherence-2026-11-07.md). The separate private PHDK-Modules repository currently has an **empty module catalog**, so it is not yet a source of installable, tested modules.
 

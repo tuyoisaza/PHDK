@@ -21,7 +21,10 @@ Before declaring COMPLETED, create or update `PHDK_DELIVERY_EVIDENCE.json` in th
 
 ```json
 {
-  "version": "1",
+  "version": "2",
+  "profile": "delivery",
+  "required_commitments": ["DELIVERY-1"],
+  "commitments": {"DELIVERY-1": {"status": "DONE", "evidence": ["actual diff and verified target"]}},
   "goal": "current owner-authorized goal",
   "target_branch": "main",
   "expected_version": "0.1.1",
@@ -72,3 +75,30 @@ A verified PHDK standards PR is a milestone, not automatic completion of the com
 
 ## Final state
 Always report: COMPLETE, PARTIALLY DELIVERED or BLOCKED; scope commitments; applicable check results; remote target SHA/version; PR URL and merge status; unresolved blockers. Never write COMPLETE when the mechanical gate fails or any required scope item remains unmerged.
+
+## Security coverage contract v2
+
+For new whole-goal completion records use `version: "2"`, `profile: "delivery"` or `"security-maintenance"`, `required_commitments` (unique confirmed baseline IDs) and a `commitments` mapping with exactly those IDs. Each entry has `status: DONE | PENDING | BLOCKED` and nonempty `evidence` references. Keep the baseline linked to the existing ledger and scope decisions; the checker cannot discover a deliberately omitted requirement. A DONE commitment requires actual scoped delivery, not merely a proposed action.
+
+All existing remote/version/check fields remain required. `--claim goal` is the default. `--claim delivery` verifies only publication of a scoped milestone and permits disclosed pending obligations; its PASS never closes the goal. Legacy version-1 records are accepted only for this delivery claim. This v5 breaking goal-evidence contract preserves explicit legacy source-delivery validation: migrate active goal records before claiming completion; do not rewrite historical evidence or reopen old goals. Use `--profile security-maintenance` for applicable security goals to reject a downgraded profile. The command's profile must be chosen from the actual user mandate and applicable Auto/Force obligations, never to evade findings.
+
+The `security_review` object is mandatory for that profile:
+
+- `repository_sha`: reviewed source revision (40 lowercase hex characters), `reviewed_at`: ISO date, `input_evidence`: nonempty references to input hashes, resolved locks, advisory dates and reviewed components. This source may precede the merge SHA; confirm the relevant inputs stayed unchanged or refresh the review.
+- `categories`: exactly `runtime`, `dependencies`, `frameworks_native`, `build_images`, `data_engines`, `cryptography`.
+- Each category records `applicability: APPLICABLE | NOT_APPLICABLE`, `rationale`, nonempty `evidence`, `evaluation: COMPLETE | INCOMPLETE`, `conclusion`, `authorization`, `implementation`, `verification`, `next_action`, `remaining_authorized_actions` (nonnegative integer), and `disposition: RESOLVED | PENDING | DECISION_REQUIRED | EXTERNAL_EVIDENCE | OUTSIDE_SCOPE`.
+- A `NO_COMPATIBLE_CHANGE` conclusion additionally requires nonempty `support_research`. COMPLETE research still needs independent quality review, including both endpoints and alternatives. All evidence references must identify dated, relevant sources rather than placeholders in a real record.
+- EXTERNAL_EVIDENCE and OUTSIDE_SCOPE additionally require `independent_work_complete: true` and `boundary` identifying the precise authority/access limitation. OUTSIDE_SCOPE also requires a concrete `proposal`; it cannot accept material risk or remove a confirmed in-scope obligation. See [Secure dispositions](PHDK_SECURE.md#evidence-bounded-security-completion-v500).
+- An applicable runtime category explicitly records boolean `node_present`. If true, `major_assessment` includes `target`, `framework`, `native_addons`, `dependencies`, `build_host`, `rollback`, `recommendation`, and nonempty `evidence`. Investigate the current preferred target without automatically changing the runtime major.
+- Applicable cryptography requires `crypto_inventory`, a local path relative to the evidence file's directory (no absolute paths, parent traversal or escaping symlinks), and `crypto_coverage`, keyed by **every** inventory boundary ID. The inventory is the existing project-owned v1 record; do not copy it. Its source SHA must match the review. The shared crypto validator checks its structure and exception expiry.
+- Each boundary assessment has `evaluation`, nonempty `research` references for both peers/support, `next_action` and `action: DONE | NONE | AUTHORIZED_PENDING | DECISION_REQUIRED | EXTERNAL_EVIDENCE | OUTSIDE_SCOPE`. Unknown support cannot be declared DONE/NONE. EXTERNAL_EVIDENCE for an UNVERIFIED boundary requires `independent_work_complete: true` and a concrete `boundary`. OUTSIDE_SCOPE requires the same independent-work, boundary and proposal evidence as category dispositions; it does not accept residual risk. A known PQC_GAP cannot be disguised as deferred observation. PQC_IMPLEMENTED need not become PQC_VERIFIED for source-only completion; preserve the actual inventory status.
+
+A goal claim rejects missing categories/commitments/inventory boundaries, incomplete evaluations, remaining authorized actions, pending in-scope decisions, invalid inventories, mismatched revisions and unsupported negative conclusions. A partial delivery claim still validates declared structure and contradictory evidence but permits explicitly pending work. The existing security release gate remains independent: partial delivery never waives confirmed Critical/High controls.
+
+Run the installed tool with:
+
+```sh
+python phdk-standards/scripts/phdk_completion_gate.py --evidence PHDK_DELIVERY_EVIDENCE.json --profile security-maintenance --claim goal
+```
+
+`phdk_security_coverage.py` and `phdk_crypto_validate.py` are mandatory companion modules shipped atomically with the completion checker. Their offline validation cannot authenticate sources, discover all services, prove technical compatibility, approve risk or establish deployed protection. Independently reconcile the actual ledger, source diff, PR merge and security evidence. Optional UAT remains outside mandatory development checks.

@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Auto/Force final security closure requires the security-maintenance profile. Publish independent finished milestones without closing an incomplete goal. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## v4.2.0 — Build ULEDS when in an authorized product implementation goal
 
 If the current goal is a new interactive application or explicitly includes ULEDS adoption, implement `PHDK_ULEDS_STANDARD.md`, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` with real project-owned ingestion/storage and accessible public-safe `vX.Y.Z [clipboard] [trash] [🤖]` controls; ensure robot opens working support/contextual feedback and no message can change permissions or execute code. Use `PHDK_HEAL_STANDARD.md` only on independent explicit owner invocation, not from logs, tickets or Auto background triggers. Preserve database/provider/expense boundaries, hermetic tests, separate explicit UAT and milestone stop-loss. Publishing PHDK itself is not adoption by downstream products.

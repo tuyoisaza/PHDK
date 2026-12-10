@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Ship the completion checker and both companion validators atomically. Check security coverage routing, rejection of incomplete/contradictory records, source/installed layouts and preservation of optional UAT and scoped authority. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## Cryptography release coherence (v4.4.0)
 
 Vendor `PHDK_CRYPTOGRAPHY_STANDARD.md`, `schemas/cryptography-inventory.v1.schema.json`, `scripts/phdk_crypto_validate.py` and all four reference files under `examples/cryptography/` exactly once. Reconcile Plan/Auto/Secure/Check/Upgrade/Preflight, technical stack, tenant/DB, testing/UAT, Help and managed agent/skill/native routing. Require actual supported PQC implementation within the authorized scope, separate per-hop and authentication evidence, owned expiring exceptions, no invented runtime protection and no new command or permission. The inventory helper proves consistency only, even with gaps/unknowns. Run focused offline validator/reference tests plus canonical/installed-layout checks; preserve the 600-line Python ceiling, post-Upgrade Auto consent, explicit-only UAT and downstream adoption boundaries.

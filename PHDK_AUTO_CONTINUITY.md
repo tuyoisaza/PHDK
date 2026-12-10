@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Carry every pending security evaluation/action into the active mandate and next action. A successful milestone publication does not erase it or justify COMPLETED. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## Universal test budget and carryover (v3.4.0)
 
 Use one bounded local profile from `PHDK_TEST_AUTOMATION_STANDARD.md` to verify a milestone without spending chat allowance re-running every case. Persist only the latest relevant report path, candidate SHA, actual failures/untested risks and necessary next fix in existing Auto state. Failed checks do not reset delivery_watch or justify an indefinite repair loop. Hermetic unit/contract tests are permitted locally; live application/browser/provider/UAT remains separately explicit-only.

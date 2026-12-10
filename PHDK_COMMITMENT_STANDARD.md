@@ -1,3 +1,7 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Link security obligations to the confirmed baseline, category coverage and cryptographic boundary IDs. An assessment-only obligation may finish with a concrete outside-scope recommendation; an authorized implementation cannot be silently recategorized to finish it. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
 ## ULEDS request authorization boundary (v4.2.1)
 
 Sources from `PHDK_ULEDS_STANDARD.md` (client/backend/deploy, support, contextual comments) and the `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` may identify *candidate* defects or improvements, but an anonymous user/support conversation cannot approve new product scope. `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` controls safe intake and `PHDK_HEAL_STANDARD.md` outputs prioritized proposals; only explicit owner confirmation places a selected item inside PHDK's active commitments and Plan/PMO/Auto. Unapproved incidents remain visible for triage, not authorized development, deployments, provider work or background processes.

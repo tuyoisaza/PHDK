@@ -6,6 +6,9 @@ import json
 import re
 import subprocess
 import sys
+
+from phdk_security_coverage import validate_completion
+from phdk_crypto_validate import _unique_object, _reject_non_json_number
 from pathlib import Path, PureWindowsPath
 
 
@@ -47,15 +50,22 @@ def main():
     ap.add_argument(
         "--version-property", help="Dot-separated JSON property in version_file"
     )
+    ap.add_argument("--claim", choices=("delivery", "goal"), default="goal")
+    ap.add_argument("--profile", choices=("delivery", "security-maintenance"))
     args = ap.parse_args()
     errors = []
     try:
-        data = json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+        data = json.loads(Path(args.evidence).read_text(encoding="utf-8"),
+                          object_pairs_hook=_unique_object,
+                          parse_constant=_reject_non_json_number)
         if not isinstance(data, dict):
             raise ValueError("root must be object")
     except (OSError, ValueError) as exc:
         print(f"BLOCKED: invalid evidence: {exc}")
         return 1
+
+    errors.extend(validate_completion(data, Path(args.evidence).resolve().parent,
+                                      args.claim, args.profile))
 
     for key in (
         "goal",
@@ -153,6 +163,7 @@ def main():
     print(
         f"PASS: remote {args.remote}/{branch} SHA={sha} VERSION={data['expected_version']}"
     )
+    print("Claim: " + args.claim + "; declared coverage only, not a security certification.")
     print(
         "Note: PR merge/reviews and product acceptance must also be independently verified."
     )

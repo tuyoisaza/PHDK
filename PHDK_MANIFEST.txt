@@ -166,3 +166,5 @@ examples/cryptography/inventory.example.json | examples/cryptography/inventory.e
 examples/cryptography/README.md | examples/cryptography/README.md
 examples/cryptography/node-tls-profile.mjs | examples/cryptography/node-tls-profile.mjs
 examples/cryptography/openssl-hybrid.cnf | examples/cryptography/openssl-hybrid.cnf
+
+scripts/phdk_security_coverage.py | scripts/phdk_security_coverage.py

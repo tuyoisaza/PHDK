@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "phdk_completion_gate.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("phdk_completion_gate", SCRIPT)
 GATE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GATE)
@@ -69,6 +70,10 @@ class RemoteGateTests(unittest.TestCase):
             self.git(project, "remote", "add", "origin", str(remote))
             self.git(project, "push", "origin", "HEAD:refs/heads/main")
             evidence = {
+                "version": "2",
+                "profile": "delivery",
+                "required_commitments": ["REG-1"],
+                "commitments": {"REG-1": {"status": "DONE", "evidence": ["synthetic fixture"]}},
                 "goal": "JSON version gate regression",
                 "target_branch": "main",
                 "expected_version": "5.1.2",
@@ -89,6 +94,19 @@ class RemoteGateTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn(f"PASS: remote origin/main SHA={sha} VERSION=5.1.2", result.stdout)
+
+            evidence["commitments"]["REG-1"]["status"] = "PENDING"
+            evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
+            pending = subprocess.run(
+                [sys.executable, str(SCRIPT), "--evidence", str(evidence_path)],
+                cwd=project, capture_output=True, text=True, check=False)
+            self.assertEqual(pending.returncode, 1)
+            self.assertIn("unfinished commitment", pending.stdout)
+            partial = subprocess.run(
+                [sys.executable, str(SCRIPT), "--evidence", str(evidence_path),
+                 "--claim", "delivery"], cwd=project, capture_output=True, text=True, check=False)
+            self.assertEqual(partial.returncode, 0, partial.stdout + partial.stderr)
+            evidence["commitments"]["REG-1"]["status"] = "DONE"
 
             evidence["version_property"] = "missing"
             evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
