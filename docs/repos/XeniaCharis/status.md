@@ -2,7 +2,7 @@
 repository: tuyoisaza/XeniaCharis
 repository_url: https://github.com/tuyoisaza/XeniaCharis
 default_branch: main
-observed_repository_sha: e4590942dbd3606d98060aac8ec914add8dd3687
+observed_repository_sha: aeb53b16b21f39e5456a40b53293a9f7b39803a9
 observed_at_utc: "2026-12-10T05:15:54.380050+00:00"
 phdk_version: "4.4.1"
 phdk_canonical_version: "4.4.1"
@@ -36,19 +36,19 @@ tech_stack:
     - name: python
       declared: "python:3.12-slim-trixie"
 stack_review:
-  status: FINDINGS
+  status: PARTIAL
   reviewed_at_utc: "2026-12-10T05:15:54.380050+00:00"
-  evidence: https://github.com/tuyoisaza/XeniaCharis/blob/e4590942dbd3606d98060aac8ec914add8dd3687/docs/phdk/2026-12-09-upgrade-441.md
+  evidence: https://github.com/tuyoisaza/XeniaCharis/blob/aeb53b16b21f39e5456a40b53293a9f7b39803a9/docs/phdk/lifecycle/20261209-upgrade-441-maintenance/VALIDATION.md
   findings:
     critical: 0
     high: 0
-    medium: 2
+    medium: 0
     low: 0
 central_status_source: PHDK
 ---
 
-PHDK 4.4.1 manifest (157 files) and native managed instructions verified on main after PR #443. Product version remains 0.21.4; this is a standards-only change.
+PHDK 4.4.1 manifest and managed instructions were verified after PR #443. Compatible tooling maintenance PR #444 delivered product v0.21.5. typescript-eslint 8.75.0 natively resolves minimatch 11.0.12; both prior advisories are removed. Frozen lockfile install with scripts disabled, full web ESLint, source/release/document checks passed. OSV queried 749 resolved npm/PyPI versions with no findings.
 
-Bounded OSV review queried 747 resolved npm/PyPI package versions. minimatch 10.2.6 has GHSA-c859-jr93-m5j4 and GHSA-g3hv-75wg-m249; fixed floors are 11.0.8 and 11.0.1. A parent-tool upgrade or major-compatible migration requires assessment. Coverage remains PARTIAL: image digests, OS packages, effective runtimes, data-engine versions and PQC negotiation are UNVERIFIED. No clean-security or risk-acceptance claim.
+Coverage remains PARTIAL: effective runtimes, OS/image digests, database engine versions and PQC negotiation are UNVERIFIED. Zero queried advisories is not universal security clearance. Runtime/framework pins and application behavior are unchanged.
 
-Railway metadata showed three successful service deployments at preceding product SHA 195c00649ed9cf11426c8591e333a4e49c01547a; the standards-only receipt SHA above was not deployment-verified. UAT NOT RUN. No provider writes, keys or database changes.
+Provider readback before the maintenance merge showed successful existing deployments; v0.21.5 deployment was not yet confirmed when this snapshot was prepared. UAT NOT RUN. No provider writes, key changes, database queries or product tests.
