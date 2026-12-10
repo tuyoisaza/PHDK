@@ -2,10 +2,10 @@
 repository: tuyoisaza/PitchBoost
 repository_url: https://github.com/tuyoisaza/PitchBoost
 default_branch: main
-observed_repository_sha: bff042ec9ff3e7767851b10f8486b3c221828b48
-observed_at_utc: "2026-11-26T06:37:13Z"
-phdk_version: "4.3.0"
-phdk_canonical_version: "4.3.0"
+observed_repository_sha: d2662dd3c93b6d00fece5b133c10a23e24e56873
+observed_at_utc: "2026-12-10T17:58:40Z"
+phdk_version: "5.1.0"
+phdk_canonical_version: "5.1.0"
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -34,14 +34,14 @@ tech_stack:
       deployed: UNVERIFIED
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: "2026-11-26"
-  evidence: "Source pins use patched Node lines and minimatch 11.0.9; the final npm lock registry query returned zero advisories for 736 named packages. Runtime coverage remains partial."
+  reviewed_at_utc: "2026-12-10"
+  evidence: "GAPS_FOUND. Node pins lag December security releases. npm audit reported four affected entries, including propagated entries. Deployed runtime, image contents, datastore versions and effective cryptography remain unverified."
   findings:
-    critical: 0
-    high: 0
+    critical: 2
+    high: 1
     medium: 0
-    low: 0
+    low: 1
 central_status_source: PHDK
 ---
 
-PitchBoost 0.3.46 is published via [PR #72](https://github.com/tuyoisaza/PitchBoost/pull/72). All 150 downstream manifest files and its native managed block match the pinned 4.3.0 source. GitHub recorded a production deployment for this commit. Deployed runtime identity, image digest and database patch remain unverified. [Review evidence](https://github.com/tuyoisaza/PitchBoost/blob/bff042ec9ff3e7767851b10f8486b3c221828b48/docs/phdk/lifecycle/20261126-security-check/CHECK_REPORT.md).
+PitchBoost 0.3.48 is merged via [PR #73](https://github.com/tuyoisaza/PitchBoost/pull/73). Production revision is unverified.
