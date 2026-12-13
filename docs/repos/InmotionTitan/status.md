@@ -2,16 +2,16 @@
 repository: tuyoisaza/InmotionTitan
 repository_url: https://github.com/tuyoisaza/InmotionTitan
 default_branch: main
-observed_repository_sha: e1c23630fd31f65263fe03ce2ffd6339aec5641e
-observed_at_utc: 2026-12-13T14:21:48Z
+observed_repository_sha: 24d660e016dd47d491246e211fdb5f49c45725c9
+observed_at_utc: 2026-12-13T14:31:58Z
 phdk_version: 5.1.0
 phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
     - name: node
-      declared: ">=26.13.1 <27"
-      resolved: "verification Node 26.13.1; ambient host versions not deployment evidence"
+      declared: ">=26.15.0 <27"
+      resolved: "verification Node 26.15.0; ambient host versions not deployment evidence"
       deployed: UNVERIFIED
   frameworks:
     - name: next
@@ -32,19 +32,23 @@ tech_stack:
       deployed: UNVERIFIED
   package_managers:
     - name: pnpm
-      declared: "11.25.0"
-      resolved: "11.25.0"
+      declared: "11.29.1"
+      resolved: "11.29.1"
       deployed: UNVERIFIED
   data_engines:
     - name: postgresql
       declared: "PostgreSQL; current server patch unverified"
       resolved: UNVERIFIED
       deployed: UNVERIFIED
-  images: []
+  images:
+    - name: postgres
+      declared: "18.7-bookworm"
+      resolved: "sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35"
+      deployed: UNVERIFIED
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-13T14:21:48Z
-  evidence: "https://github.com/tuyoisaza/InmotionTitan/pull/248"
+  reviewed_at_utc: 2026-12-13T14:31:58Z
+  evidence: "https://github.com/tuyoisaza/InmotionTitan/blob/24d660e016dd47d491246e211fdb5f49c45725c9/docs/phdk/lifecycle/2026-12-13-maintenance/STACK_REVIEW.json"
   findings:
     critical: 0
     high: 6
@@ -53,6 +57,6 @@ stack_review:
 central_status_source: PHDK
 ---
 
-InmotionTitan 0.105.61 merged via PR #248. PHDK 5.1.0 pinned at e98edc7502f2a0d35f2e7c3968d377b782653fdc. Runtime and release checks passed. pnpm audit reported zero advisories across 321 dependencies (lockfile Git blob bdadab6036b328ab5df4ba62fa20ab243821e253). Node 26.15.0 is available for maintenance.
+InmotionTitan 0.105.62 merged via PR #249. Node 26.15.0 and pnpm 11.29.1 verified in local checks and pinned in both Railpack configurations. API client utilities updated independently from the managed PostgreSQL engine. Types, server and web compilation and 16 hermetic tests passed. pnpm audit reported zero advisories across 321 dependencies.
 
-Coverage PARTIAL. GAPS_FOUND includes historical immutable legacy findings retained above without reassessing exploitability. Runtime image, operating system, PostgreSQL patch and deployed revision remain unverified. UAT not run.
+Coverage PARTIAL. GAPS_FOUND includes historical immutable legacy findings retained above without reassessing exploitability. Deployed runtimes, OS patches, PostgreSQL server and effective TLS negotiation were not established by source checks. UAT not run.
