@@ -2,31 +2,36 @@
   "schema_version": 1,
   "session": {
     "id": "01",
-    "started_at": "2026-12-13T09:02:00-06:00"
+    "started_at": "2026-12-13T09:02:00-06:00",
+    "closed": true,
+    "handoff": "docs/phdk/lifecycle/2026-12-13-adaptive/sessions/01/HANDOFF.md",
+    "board": "docs/phdk/lifecycle/2026-12-13-adaptive/sessions/01/board/status-01.svg",
+    "snapshot": "docs/phdk/lifecycle/2026-12-13-adaptive/sessions/01/status.json"
   },
   "run_id": "2026-12-13-adaptive",
   "mode": "auto_force",
   "repository": "tuyoisaza/PHDK",
   "target_branch": "main",
   "goal": "Maximum Knowledge. Minimum Overhead. H0 evidence and owner delimitation before H1, preserve H1-H4 roadmap.",
-  "candidate_ref": "95487b1a5bfcea3c7d6506b4d9dd0a958b1c3792",
+  "candidate_ref": "d504341576f0747a8aff8b02be85e264703a158a",
   "delivery_watch": {
-    "window_started_at": "2026-12-13T09:02:00-06:00",
-    "active_minutes_before_session": 0,
+    "window_started_at": "2026-12-13T09:12:01-06:00",
+    "active_minutes_before_session": 3,
     "active_milestones": [
-      "H0"
+      "H1"
     ],
     "product_files_pending": 0,
-    "standards_files_pending": 10,
+    "standards_files_pending": 4,
     "nonprogress_cycles": 0,
-    "observed_source": "350246b..95487b1 plus audit README, pre-PR"
+    "observed_source": "Verified #207 main d504341. Approximate foreground minutes after delivery exclude owner wait. Four checkpoint files, no product edits."
   },
   "authorization": {
     "source_ref": "Owner message 2026-12-13 PHDK auto force",
     "instruction": "Completa H0 y presenta su evidencia, matriz de preservación, riesgos y alcance recomendado para H1 antes de iniciar la refactorización.",
     "scope": [
       "Canonical H0 audit and normal PR delivery",
-      "Preserve roadmap §11 subject to H1 delimitation"
+      "Preserve roadmap §11 subject to H1 delimitation",
+      "2026-12-13 owner reply “si y termina todo” approves the H1 Help pilot and completion of the existing brief through H4. H0 presentation and H1 scope condition satisfied. No reduction or new external permissions."
     ],
     "restrictions": [
       "No UAT",
@@ -60,40 +65,58 @@
       "status": "DONE",
       "evidence": [
         "docs/audits/h0-v1/README.md",
-        "docs/audits/h0-v1/matrix.tsv"
+        "docs/audits/h0-v1/matrix.tsv",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "preservation": {
       "status": "DONE",
       "evidence": [
         "docs/audits/h0-v1/README.md",
-        "docs/audits/h0-v1/matrix.tsv"
+        "docs/audits/h0-v1/matrix.tsv",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "contracts": {
       "status": "DONE",
       "evidence": [
         "docs/audits/h0-v1/README.md",
-        "docs/audits/h0-v1/matrix.tsv"
+        "docs/audits/h0-v1/matrix.tsv",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "baseline": {
       "status": "DONE",
       "evidence": [
         "docs/audits/h0-v1/README.md",
-        "docs/audits/h0-v1/matrix.tsv"
+        "docs/audits/h0-v1/matrix.tsv",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "publish": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "present": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental",
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     "simplification": {
@@ -132,10 +155,12 @@
         "publish",
         "present"
       ],
-      "status": "ACTIVE",
-      "delivery_status": "PENDING",
+      "status": "COMPLETE",
+      "delivery_status": "PUBLISHED",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "https://github.com/tuyoisaza/PHDK/pull/207",
+        "d504341576f0747a8aff8b02be85e264703a158a",
+        "H0 audit and H1 proposal presented before owner reply"
       ]
     },
     {
@@ -143,7 +168,7 @@
       "commitment_ids": [
         "simplification"
       ],
-      "status": "PENDING",
+      "status": "ACTIVE",
       "delivery_status": "PENDING",
       "evidence": [
         "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
@@ -183,10 +208,10 @@
       ]
     }
   ],
-  "goal_status": "ACTIVE",
+  "goal_status": "PARTIALLY_DELIVERED",
   "next_action": {
-    "kind": "WORK",
-    "action": "Publish and verify H0 on main, present results and delimit H1 with owner"
+    "kind": "HANDOFF",
+    "action": "Resume H1 Help in session 02 from codex/v5.2.0-help, retain H2-H4"
   },
   "blockers": [],
   "steps": [
@@ -224,30 +249,43 @@
     {
       "id": "step3",
       "kind": "delivery",
-      "status": "pending",
+      "status": "done",
       "action": "PR and merge H0",
       "depends_on": [
         "step2"
       ],
-      "blocked_by": []
+      "blocked_by": [],
+      "evidence": "https://github.com/tuyoisaza/PHDK/pull/207 / d504341576f0747a8aff8b02be85e264703a158a / H0 audit and H1 proposal presented before owner reply"
     },
     {
       "id": "step4",
       "kind": "verify_delivery",
-      "status": "pending",
+      "status": "done",
       "action": "Read main tree and version independently",
       "depends_on": [
         "step3"
       ],
-      "blocked_by": []
+      "blocked_by": [],
+      "evidence": "https://github.com/tuyoisaza/PHDK/pull/207 / d504341576f0747a8aff8b02be85e264703a158a / H0 audit and H1 proposal presented before owner reply"
     },
     {
       "id": "step5",
       "kind": "work",
-      "status": "pending",
+      "status": "done",
       "action": "Present H0 and obtain H1 scope decision",
       "depends_on": [
         "step4"
+      ],
+      "blocked_by": [],
+      "evidence": "https://github.com/tuyoisaza/PHDK/pull/207 / d504341576f0747a8aff8b02be85e264703a158a / H0 audit and H1 proposal presented before owner reply"
+    },
+    {
+      "id": "help",
+      "action": "Protect Help discovery and compare H0 before consolidation",
+      "kind": "work",
+      "status": "pending",
+      "depends_on": [
+        "step5"
       ],
       "blocked_by": []
     }

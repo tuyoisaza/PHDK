@@ -1,0 +1,48 @@
+{
+  "language": "es",
+  "project": "PHDK · v5.1.2",
+  "session": "SESIÓN 01   /   13 DIC 2026",
+  "goal": "Conservar el conocimiento y reducir el trabajo necesario para aplicarlo.",
+  "milestones": [
+    {
+      "id": "H0",
+      "title": "Auditoría de preservación",
+      "status": "DONE"
+    },
+    {
+      "id": "H1",
+      "title": "Simplificación · piloto Help",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "H2",
+      "title": "Ejecución adaptativa",
+      "status": "PENDING"
+    },
+    {
+      "id": "H3",
+      "title": "Medición y pruebas",
+      "status": "PENDING"
+    },
+    {
+      "id": "H4",
+      "title": "Consolidación y migración",
+      "status": "PENDING"
+    }
+  ],
+  "current": [
+    "H1 · Alcance aprobado. Sin refactorización todavía.",
+    "H0 · 319 archivos y 16.027 segmentos inventariados."
+  ],
+  "configuration": [
+    "Rama codex/v5.2.0-help · sin PR de H1.",
+    "Se conservan el mandato y las exclusiones."
+  ],
+  "next_steps": [
+    "Proteger las rutas de Help antes de consolidar.",
+    "Verificar los dos layouts y publicar por hito."
+  ],
+  "publication": "H0 · PR #207 · main d504341",
+  "deployment": "Metodología · sin despliegue de producto",
+  "acceptance": "UAT excluida por el propietario"
+}
