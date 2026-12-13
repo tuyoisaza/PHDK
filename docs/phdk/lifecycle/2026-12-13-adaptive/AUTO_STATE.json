@@ -9,7 +9,7 @@
   "repository": "tuyoisaza/PHDK",
   "target_branch": "main",
   "goal": "Maximum Knowledge. Minimum Overhead. H0 evidence and owner delimitation before H1, preserve H1-H4 roadmap.",
-  "candidate_ref": "350246ba0ddbfecf04f51a028229670836fdb1db",
+  "candidate_ref": "95487b1a5bfcea3c7d6506b4d9dd0a958b1c3792",
   "delivery_watch": {
     "window_started_at": "2026-12-13T09:02:00-06:00",
     "active_minutes_before_session": 0,
@@ -17,9 +17,9 @@
       "H0"
     ],
     "product_files_pending": 0,
-    "standards_files_pending": 7,
+    "standards_files_pending": 10,
     "nonprogress_cycles": 0,
-    "observed_source": "350246b + H0 tables, state and release markers before report"
+    "observed_source": "350246b..95487b1 plus audit README, pre-PR"
   },
   "authorization": {
     "source_ref": "Owner message 2026-12-13 PHDK auto force",
@@ -57,27 +57,31 @@
   },
   "commitments": {
     "inventory": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
       ]
     },
     "preservation": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
       ]
     },
     "contracts": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
       ]
     },
     "baseline": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
-        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
       ]
     },
     "publish": {
@@ -182,37 +186,40 @@
   "goal_status": "ACTIVE",
   "next_action": {
     "kind": "WORK",
-    "action": "Review audit matrix and baseline findings before publication"
+    "action": "Publish and verify H0 on main, present results and delimit H1 with owner"
   },
   "blockers": [],
   "steps": [
     {
       "id": "step0",
       "kind": "work",
-      "status": "pending",
+      "status": "done",
       "action": "Review H0 findings",
       "depends_on": [],
-      "blocked_by": []
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
     },
     {
       "id": "step1",
       "kind": "review_diff",
-      "status": "pending",
+      "status": "done",
       "action": "Inspect full publication diff",
       "depends_on": [
         "step0"
       ],
-      "blocked_by": []
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
     },
     {
       "id": "step2",
       "kind": "required_check",
-      "status": "pending",
+      "status": "done",
       "action": "Validate release metadata, installed layout and matrix",
       "depends_on": [
         "step1"
       ],
-      "blocked_by": []
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
     },
     {
       "id": "step3",
