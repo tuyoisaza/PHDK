@@ -2,8 +2,8 @@
 repository: tuyoisaza/Mentoring
 repository_url: https://github.com/tuyoisaza/Mentoring
 default_branch: main
-observed_repository_sha: b186c913fe346b1a256eb255455d4acd5e4a8024
-observed_at_utc: 2026-12-13T01:11:50.059Z
+observed_repository_sha: 08fe64457010f15f44b6d3cdcf0db90cf081f66e
+observed_at_utc: 2026-12-13T14:20:57.584Z
 phdk_version: 5.1.0
 phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
@@ -21,11 +21,11 @@ tech_stack:
     - {name: "ghcr.io/railwayapp-templates/postgres-ssl:18", digest: UNVERIFIED}
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-13T01:11:50.059Z
-  evidence: https://github.com/tuyoisaza/Mentoring/pull/203
-  findings: {critical: 3, high: 1, medium: 10, low: 1}
+  reviewed_at_utc: 2026-12-13T14:20:57.584Z
+  evidence: https://github.com/tuyoisaza/Mentoring/pull/204
+  findings: {critical: 0, high: 0, medium: 0, low: 0}
 uleds_status: IMPLEMENTED_SOURCE
 central_status_source: PHDK
 ---
 
-Mentoring 1.52.2 passed production dependency audit with zero advisories. Full audit counts above reflect development tooling including Vitest 2, Tinypool, Vite, esbuild and the Vitest mocker. Major migration pending owner decision. Production builds and 12 type checks passed. Runtime, image digests, database patch, TLS and key management remain unverified. UAT deferred.
+Mentoring 1.52.3 passed both full and production pnpm audits on merged main. Vitest and coverage 5.1.2, Vite 8.4.2 and the scoped esbuild update resolved the remaining 15 advisories. Peer checks, 12 type checks and production builds passed. Runtime, image digests, database patch, TLS and key management remain unverified. Behavioral tests and UAT were not run.
