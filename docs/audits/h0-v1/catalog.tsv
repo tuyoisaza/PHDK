@@ -1,0 +1,35 @@
+id	aliases	trigger	effect_or_maturity	source	target	disposition
+PHDK help		Justo después de instalar PHDK o cuando no sabes qué hacer.	READ_ONLY	F049	PHDK_HELP.md	KEEP
+PHDK capture		Tienes una idea nueva o un proyecto existente sin intención consolidada.	DOCUMENTS	F049	PHDK_CAPTURE.md	KEEP
+PHDK plan		La intención está clara y necesitas decidir cómo implementarla.	DOCUMENTS	F049	PHDK_PLAN.md	KEEP
+PHDK design		El alcance tiene una interfaz que debe definirse antes de programar.	DESIGN	F049	PHDK_DESIGN.md	KEEP
+PHDK PMO		Hay múltiples frentes reales que necesitan coordinación.	WORKSTREAMS	F049	PHDK_PMO.md	KEEP
+PHDK auto		Quieres ejecutar un objetivo completo y participar en decisiones de diseño.	IMPLEMENTATION	F049	PHDK_AUTO.md	KEEP
+PHDK auto force		La meta es clara y delegas decisiones rutinarias de diseño y revisión.	IMPLEMENTATION	F049	PHDK_AUTO.md	KEEP
+PHDK salir de auto		Quieres parar la ejecución Auto actual.	MODE_EXIT	F049	PHDK_AUTO.md	KEEP
+PHDK designer mode	PHDK modo designer	Ya hay pantallas y quieres rediseñarlas o mejorar su calidad.	IMPLEMENTATION	F049	PHDK_DESIGNER_MODE.md	KEEP
+PHDK salir de designer mode		Quieres terminar el trabajo en Designer Mode.	MODE_EXIT	F049	PHDK_DESIGNER_MODE.md	KEEP
+PHDK secure		Necesitas un diagnóstico de seguridad o el gate de seguridad preentrega.	SOURCE_REVIEW	F049	PHDK_SECURE.md	KEEP
+PHDK test		Necesitas validar código y build sin repetir manualmente pruebas; el UAT sigue separado.	LOCAL_VERIFICATION	F049	PHDK_TEST_AUTOMATION_STANDARD.md	KEEP
+PHDK heal		Revisar problemas y mejoras de uso y convertirlos en propuestas gobernadas de desarrollo.	READ_ONLY_PLAN	F049	PHDK_HEAL_STANDARD.md	KEEP
+PHDK check		Sospechas desviaciones, trabajo incompleto o falta de evidencia.	READ_ONLY_REPORT	F049	PHDK_CHECK.md	KEEP
+PHDK check --fix		Quieres corregir de inmediato las brechas que puedan repararse de forma segura.	REMEDIATION	F049	PHDK_CHECK.md	KEEP
+PHDK uat prep		Necesitas dejar listo un candidato autenticado para pruebas.	PREPARATION	F049	PHDK_UAT_PREP.md	KEEP
+PHDK uat		El desarrollo está entregado y autorizas pruebas de aceptación.	DEPLOYED_UAT	F049	UAT_STANDARD.md	KEEP
+PHDK uat fix		Hay defectos documentados de una UAT iniciada explícitamente.	UAT_REMEDIATION	F049	UAT_DEFECT_WORKFLOW.md	KEEP
+PHDK seo		Tu producto tiene contenido público que quieres hacer encontrable.	SOURCE_CHANGE	F049	PHDK_SEO.md	KEEP
+PHDK export modules		Quieres revisar qué mejoras de este repo podrían servir a otros proyectos.	READ_ONLY_REPORT	F049	PHDK_EXPORT_MODULES.md	KEEP
+PHDK browser on	PHDK browser allow	Debes configurar OAuth, dominios, cuentas o integraciones externas.	SCOPED_TRANSPORT	F049	PHDK_BROWSER_CONFIGURATION_STANDARD.md	KEEP
+PHDK browser off		Terminaste la configuración o quieres revocar ese canal.	MODE_EXIT	F049	PHDK_BROWSER_CONFIGURATION_STANDARD.md	KEEP
+PHDK upgrade		Quieres adoptar reglas actualizadas preservando cambios locales.	STANDARD_SYNC	F049	PHDK_UPGRADE.md	KEEP
+PHDK upgrade force		Quieres sustituir los cambios administrados de PHDK. El desarrollo posterior requiere confirmación explícita al terminar.	FORCED_SYNC_THEN_OWNER_CONFIRMATION	F049	PHDK_UPGRADE.md	KEEP
+PHDK unlock		Un agente queda detenido por reglas contradictorias u obsoletas.	SCOPED_REPAIR	F049	PHDK_UNLOCK.md	KEEP
+PHDK Developer Mode	PHDK modo developer	Necesitas editar y entregar tareas pequeñas permitidas en esta conversación.	MODE	F049	PHDK_DEVELOPER_MODE.md	KEEP
+PHDK salir de developer mode		Quieres cerrar la excepción temporal de Developer Mode.	MODE_EXIT	F049	PHDK_DEVELOPER_MODE.md	KEEP
+starter.admin-tenancy-rbac		Administrative tenancy and authorization foundation	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#1-administration-organizations-multitenancy-and-roles	KEEP
+starter.synthetic-uat		Explicit-opt-in synthetic UAT identity/tooling foundation	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#2-synthetic-identities-and-uat-tooling	KEEP
+starter.ai-prompt-admin		Versioned and auditable AI prompt administration	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#3-ai-prompt-administration	KEEP
+starter.themes		Light, dark and corporate theme foundation	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#4-theme-system	KEEP
+starter.i18n		Internationalization and language preference foundation	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#5-internationalization-and-language-selection	KEEP
+starter.flexible-data-workspace		Optional per-resource sortable paginated tabular workspace / Combinable typed filters, configurable columns and saved views / Separately enabled inline entry, recovery, data exchange and role-governed custom fields	SPECIFICATION_ONLY	F087	PHDK_FLEXIBLE_DATA_WORKSPACE_STANDARD.md	KEEP
+starter.uleds-continuous-improvement		Four-channel event intake: browser, backend/build/deployment, support, contextual feedback / Accessible shared vX.Y.Z clipboard trash 🤖 support launcher / In-drawer microphone dictation with editable transcript, opt-in user gesture and typed-text fallback / Per-project/tenant scoped durable incident, request, decision and release ledger / Owner-invoked read-only PHDK heal evidence-to-development-plan handoff	SPECIFICATION_ONLY	F087	PHDK_STARTER_PROFILE.md#6-uleds-logging-feedback-and-development-ledger	KEEP

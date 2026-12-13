@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "session": {
+    "id": "01",
+    "started_at": "2026-12-13T09:02:00-06:00"
+  },
+  "run_id": "2026-12-13-adaptive",
+  "mode": "auto_force",
+  "repository": "tuyoisaza/PHDK",
+  "target_branch": "main",
+  "goal": "Maximum Knowledge. Minimum Overhead. H0 evidence and owner delimitation before H1, preserve H1-H4 roadmap.",
+  "candidate_ref": "95487b1a5bfcea3c7d6506b4d9dd0a958b1c3792",
+  "delivery_watch": {
+    "window_started_at": "2026-12-13T09:02:00-06:00",
+    "active_minutes_before_session": 0,
+    "active_milestones": [
+      "H0"
+    ],
+    "product_files_pending": 0,
+    "standards_files_pending": 10,
+    "nonprogress_cycles": 0,
+    "observed_source": "350246b..95487b1 plus audit README, pre-PR"
+  },
+  "authorization": {
+    "source_ref": "Owner message 2026-12-13 PHDK auto force",
+    "instruction": "Completa H0 y presenta su evidencia, matriz de preservación, riesgos y alcance recomendado para H1 antes de iniciar la refactorización.",
+    "scope": [
+      "Canonical H0 audit and normal PR delivery",
+      "Preserve roadmap §11 subject to H1 delimitation"
+    ],
+    "restrictions": [
+      "No UAT",
+      "No downstream changes",
+      "No capability reduction",
+      "No refactoring before H0 presentation and H1 scope decision"
+    ],
+    "status": "active"
+  },
+  "completion_criteria": [
+    "Verified H0 on main and evidence presented",
+    "Brief §§11,14 for subsequent milestones subject to owner scope"
+  ],
+  "scope_ledger": {
+    "initial_commitments": [
+      "inventory",
+      "preservation",
+      "contracts",
+      "baseline",
+      "publish",
+      "present",
+      "simplification",
+      "adaptive",
+      "measurement",
+      "architecture"
+    ],
+    "changes": []
+  },
+  "commitments": {
+    "inventory": {
+      "status": "DONE",
+      "evidence": [
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
+      ]
+    },
+    "preservation": {
+      "status": "DONE",
+      "evidence": [
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
+      ]
+    },
+    "contracts": {
+      "status": "DONE",
+      "evidence": [
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
+      ]
+    },
+    "baseline": {
+      "status": "DONE",
+      "evidence": [
+        "docs/audits/h0-v1/README.md",
+        "docs/audits/h0-v1/matrix.tsv"
+      ]
+    },
+    "publish": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    "present": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    "simplification": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    "adaptive": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    "measurement": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    "architecture": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    }
+  },
+  "milestones": [
+    {
+      "id": "H0",
+      "commitment_ids": [
+        "inventory",
+        "preservation",
+        "contracts",
+        "baseline",
+        "publish",
+        "present"
+      ],
+      "status": "ACTIVE",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    {
+      "id": "H1",
+      "commitment_ids": [
+        "simplification"
+      ],
+      "status": "PENDING",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    {
+      "id": "H2",
+      "commitment_ids": [
+        "adaptive"
+      ],
+      "status": "PENDING",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    {
+      "id": "H3",
+      "commitment_ids": [
+        "measurement"
+      ],
+      "status": "PENDING",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    },
+    {
+      "id": "H4",
+      "commitment_ids": [
+        "architecture"
+      ],
+      "status": "PENDING",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "docs/briefs/phdk-adaptive-execution.v2.md#11-roadmap-de-implementación-incremental"
+      ]
+    }
+  ],
+  "goal_status": "ACTIVE",
+  "next_action": {
+    "kind": "WORK",
+    "action": "Publish and verify H0 on main, present results and delimit H1 with owner"
+  },
+  "blockers": [],
+  "steps": [
+    {
+      "id": "step0",
+      "kind": "work",
+      "status": "done",
+      "action": "Review H0 findings",
+      "depends_on": [],
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
+    },
+    {
+      "id": "step1",
+      "kind": "review_diff",
+      "status": "done",
+      "action": "Inspect full publication diff",
+      "depends_on": [
+        "step0"
+      ],
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
+    },
+    {
+      "id": "step2",
+      "kind": "required_check",
+      "status": "done",
+      "action": "Validate release metadata, installed layout and matrix",
+      "depends_on": [
+        "step1"
+      ],
+      "blocked_by": [],
+      "evidence": "docs/audits/h0-v1/README.md / 95487b1 diff, static checks PASS, broad baseline failures retained"
+    },
+    {
+      "id": "step3",
+      "kind": "delivery",
+      "status": "pending",
+      "action": "PR and merge H0",
+      "depends_on": [
+        "step2"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "step4",
+      "kind": "verify_delivery",
+      "status": "pending",
+      "action": "Read main tree and version independently",
+      "depends_on": [
+        "step3"
+      ],
+      "blocked_by": []
+    },
+    {
+      "id": "step5",
+      "kind": "work",
+      "status": "pending",
+      "action": "Present H0 and obtain H1 scope decision",
+      "depends_on": [
+        "step4"
+      ],
+      "blocked_by": []
+    }
+  ]
+}

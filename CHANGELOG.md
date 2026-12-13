@@ -1,3 +1,9 @@
+## v5.1.2 — 2026-12-13
+
+### PATCH — Knowledge preservation audit
+
+- Record the canonical H0 inventory, baseline failures and proposed Help scope in docs/audits/h0-v1 at tuyoisaza/PHDK. Synchronize the Evolution release marker. No change to command semantics, distribution paths, tests or consumer projects.
+
 ## v5.1.1 — 2026-12-13
 
 ### PATCH — Documentation-only adaptive framework proposal

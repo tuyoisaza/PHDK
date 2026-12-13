@@ -37,7 +37,7 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v5.1.1**
+**Version v5.1.2**
 
 **Maintainer proposal (not active policy):** [Knowledge-Preserving Adaptive Framework — technical revision brief v2.0](docs/briefs/phdk-adaptive-execution.v2.md) ([document index](docs/INDEX.md)). Publication does not authorize implementation or change downstream standards.
 

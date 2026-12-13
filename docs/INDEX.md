@@ -6,6 +6,6 @@ This is a locator, not owner approval, a task queue, acceptance proof, or deploy
 
 | Category | Document ID | Active baseline | Working draft | All versions |
 |---|---|---|---|---|
-| briefs | `phdk-adaptive-execution` | — | [v2](briefs/phdk-adaptive-execution.v2.md) | [v2](briefs/phdk-adaptive-execution.v2.md) |
+| briefs | \`phdk-adaptive-execution\` | — | [v2](briefs/phdk-adaptive-execution.v2.md) | [v2](briefs/phdk-adaptive-execution.v2.md) |
 
 Legacy root documents remain valid when unmodified; read the canonical PHDK documentation standard for migration rules.

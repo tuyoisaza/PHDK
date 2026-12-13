@@ -1,3 +1,7 @@
+## v5.1.2 — H0 preservation evidence
+
+Canonical audit of v5.1.1 (350246b) with source and discovery references. The v5.1.1 brief and this audit preserve the v5.1.0 execution contracts. H1 scope remains undecided.
+
 ## v5.1.0 — Cumulative mandate and standard-application choices
 
 Extend Auto schema-v1 and completion evidence-v2 with the pinned scope baseline, append-only owner scope events, cumulative commitments and separate milestone/goal states. Require an assessed concrete owner choice for nonautomatic standards; preserve actual prior approvals, exclusions, stops and UAT/provider boundaries. Atomically distribute the continuity validator with Auto/completion, reconcile routing and validate original-scope omissions and silent nonadoption. Non-Auto v2 delivery remains compatible; no other repository is changed.
