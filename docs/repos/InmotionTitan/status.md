@@ -2,10 +2,10 @@
 repository: tuyoisaza/InmotionTitan
 repository_url: https://github.com/tuyoisaza/InmotionTitan
 default_branch: main
-observed_repository_sha: 70ceb058147366efdb8687fa2cbf68568d289192
-observed_at_utc: 2026-11-25T12:34:00Z
-phdk_version: 4.3.0
-phdk_canonical_version: 4.3.0
+observed_repository_sha: e1c23630fd31f65263fe03ce2ffd6339aec5641e
+observed_at_utc: 2026-12-13T14:21:48Z
+phdk_version: 5.1.0
+phdk_canonical_version: 5.1.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -43,8 +43,8 @@ tech_stack:
   images: []
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-11-25T12:34:00Z
-  evidence: "https://github.com/tuyoisaza/InmotionTitan/blob/70ceb058147366efdb8687fa2cbf68568d289192/docs/phdk/lifecycle/2026-11-19-uleds-auto/MS004.md"
+  reviewed_at_utc: 2026-12-13T14:21:48Z
+  evidence: "https://github.com/tuyoisaza/InmotionTitan/pull/248"
   findings:
     critical: 0
     high: 6
@@ -53,6 +53,6 @@ stack_review:
 central_status_source: PHDK
 ---
 
-Application 0.103.0 and PHDK 4.3.0 merged through InmotionTitan PR184. ULEDS milestones1–4 implemented in source: client/backend capture, support/contextual intake and triage/development ledger with draft-only XLSX. Milestones5–6 remain outstanding. Feature activation and migrations were not executed. Manifest/coherence, version, types, compile, hermetic tests and immutable legacy checks passed. Audit:321 dependencies, zero current modern-package advisories. Node26.13.1 security floor verified against the official release notice.
+InmotionTitan 0.105.61 merged via PR #248. PHDK 5.1.0 pinned at e98edc7502f2a0d35f2e7c3968d377b782653fdc. Runtime and release checks passed. pnpm audit reported zero advisories across 321 dependencies (lockfile Git blob bdadab6036b328ab5df4ba62fa20ab243821e253). Node 26.15.0 is available for maintenance.
 
-Coverage remains PARTIAL: deployed runtime, image/OS and PostgreSQL patch unknown. Severity counters preserve prior immutable-legacy findings (6 high/2 medium/1 low), not new modern-package advisories or reverified exploitability. No data/provider changes or UAT. Deployed revision UNVERIFIED; source merge is independently verified.
+Coverage PARTIAL. GAPS_FOUND includes historical immutable legacy findings retained above without reassessing exploitability. Runtime image, operating system, PostgreSQL patch and deployed revision remain unverified. UAT not run.
