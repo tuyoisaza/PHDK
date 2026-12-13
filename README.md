@@ -37,7 +37,9 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v5.1.0**
+**Version v5.1.1**
+
+**Maintainer proposal (not active policy):** [Knowledge-Preserving Adaptive Framework — technical revision brief v2.0](docs/briefs/phdk-adaptive-execution.v2.md) ([document index](docs/INDEX.md)). Publication does not authorize implementation or change downstream standards.
 
 **v3 self-hosting:** PHDK now checks its own 600-line Python limit before distribution. The static coherence checker is modular, with three manifest-vendored scripts and canonical/installed-layout regression fixtures; no downstream Git hook exemption is required. See [the release audit](docs/audits/phdk-v3.0.0-coherence-2026-11-07.md). The separate private PHDK-Modules repository currently has an **empty module catalog**, so it is not yet a source of installable, tested modules.
 

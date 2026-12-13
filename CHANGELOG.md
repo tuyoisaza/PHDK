@@ -1,3 +1,10 @@
+## v5.1.1 — 2026-12-13
+
+### PATCH — Documentation-only adaptive framework proposal
+
+- Publish the owner-requested Knowledge-Preserving Adaptive Framework technical revision brief v2.0 as a draft, with document metadata and index. Preserve its substantive text and link it from README.
+- No active execution rule, command, validator, module contract or downstream adoption changes. H0 and later implementation require the current owner mandate described in the brief.
+
 ## v5.1.0 — 2026-12-10
 
 ### MINOR — Cumulative scope proof and nonautomatic standard choices
