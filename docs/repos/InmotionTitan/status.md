@@ -2,10 +2,10 @@
 repository: tuyoisaza/InmotionTitan
 repository_url: https://github.com/tuyoisaza/InmotionTitan
 default_branch: main
-observed_repository_sha: 24d660e016dd47d491246e211fdb5f49c45725c9
-observed_at_utc: 2026-12-13T14:31:58Z
-phdk_version: 5.1.0
-phdk_canonical_version: 5.1.0
+observed_repository_sha: a6cc0b0c0cf1e33de89c6ed7789bfd7f08fecace
+observed_at_utc: 2026-12-14T18:44:57Z
+phdk_version: 5.1.2
+phdk_canonical_version: 5.1.2
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -47,8 +47,8 @@ tech_stack:
       deployed: UNVERIFIED
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-13T14:31:58Z
-  evidence: "https://github.com/tuyoisaza/InmotionTitan/blob/24d660e016dd47d491246e211fdb5f49c45725c9/docs/phdk/lifecycle/2026-12-13-maintenance/STACK_REVIEW.json"
+  reviewed_at_utc: 2026-12-14T18:44:57Z
+  evidence: "https://github.com/tuyoisaza/InmotionTitan/blob/a6cc0b0c0cf1e33de89c6ed7789bfd7f08fecace/docs/phdk/lifecycle/2026-12-13-maintenance/STACK_REVIEW.json"
   findings:
     critical: 0
     high: 6
@@ -57,6 +57,6 @@ stack_review:
 central_status_source: PHDK
 ---
 
-InmotionTitan 0.105.62 merged via PR #249. Node 26.15.0 and pnpm 11.29.1 verified in local checks and pinned in both Railpack configurations. API client utilities updated independently from the managed PostgreSQL engine. Types, server and web compilation and 16 hermetic tests passed. pnpm audit reported zero advisories across 321 dependencies.
+InmotionTitan 0.105.73 merged via [PR #260](https://github.com/tuyoisaza/InmotionTitan/pull/260). PHDK 5.1.2 verified against d504341576f0747a8aff8b02be85e264703a158a. Node 26.15.0 and pnpm 11.29.1 verified locally. No advisories returned by pnpm audit for 321 dependencies. Application dependency and image declarations unchanged since #249.
 
-Coverage PARTIAL. GAPS_FOUND includes historical immutable legacy findings retained above without reassessing exploitability. Deployed runtimes, OS patches, PostgreSQL server and effective TLS negotiation were not established by source checks. UAT not run.
+Coverage PARTIAL. GAPS_FOUND retains historical immutable Legacy counts above without reassessing exploitability. Deployed runtimes, OS patches, PostgreSQL server and effective TLS negotiation remain unverified. UAT not run.
