@@ -2,10 +2,10 @@
 repository: tuyoisaza/Mentoring
 repository_url: https://github.com/tuyoisaza/Mentoring
 default_branch: main
-observed_repository_sha: 08fe64457010f15f44b6d3cdcf0db90cf081f66e
-observed_at_utc: 2026-12-13T14:20:57.584Z
-phdk_version: 5.1.0
-phdk_canonical_version: 5.1.0
+observed_repository_sha: bbaf1beab8cea21a5337bd3087f457e3606c3426
+observed_at_utc: 2026-12-15T03:57:29.071Z
+phdk_version: 5.1.2
+phdk_canonical_version: 5.1.2
 phdk_status: CURRENT
 tech_stack:
   runtimes:
@@ -21,11 +21,11 @@ tech_stack:
     - {name: "ghcr.io/railwayapp-templates/postgres-ssl:18", digest: UNVERIFIED}
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-13T14:20:57.584Z
-  evidence: https://github.com/tuyoisaza/Mentoring/pull/204
+  reviewed_at_utc: 2026-12-15T03:57:29.071Z
+  evidence: https://github.com/tuyoisaza/Mentoring/pull/206
   findings: {critical: 0, high: 0, medium: 0, low: 0}
 uleds_status: IMPLEMENTED_SOURCE
 central_status_source: PHDK
 ---
 
-Mentoring 1.52.3 passed both full and production pnpm audits on merged main. Vitest and coverage 5.1.2, Vite 8.4.2 and the scoped esbuild update resolved the remaining 15 advisories. Peer checks, 12 type checks and production builds passed. Runtime, image digests, database patch, TLS and key management remain unverified. Behavioral tests and UAT were not run.
+Mentoring 1.52.3 adopted PHDK 5.1.2. Full and production pnpm audits reported zero known vulnerabilities. Build and type checks passed on Node 26.15.0. Railway reported the API, web and PostgreSQL services sleeping. Exact deployed runtime, native libraries, image digests and database patch remain unverified. Source uses AES-256-GCM and scrypt. Effective TLS and key management remain unverified. UAT was not run.
