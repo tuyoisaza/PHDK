@@ -1,3 +1,16 @@
+## v5.2.0 — 2026-12-29
+
+### MINOR — Current threat intelligence and agent trust review
+
+- Extend the existing Stack Security Review with fresh primary-source threat intelligence, applicability and evidence-backed checks of agent/IDE configurations, CI, repository/history and host surfaces beyond package CVEs.
+- Require trusted neutral-context inspection before unfamiliar or changed project-controlled execution; report partial/unverified coverage and safe incident response, with AI Hulud as a public illustrative case.
+- Reconcile Secure, DevSecOps, Preflight, Check, managed agent routes, README and source-only coherence checks without adding a command, seventh coverage category, service, scheduler, provider permissions or downstream adoption.
+
+### Verification
+
+- Canonical and installed-layout source coherence: PASS, 159 manifest mappings; 12 source-policy regression checks PASS, including two new negative cases.
+- Live exposure, provider or downstream-product verification: NOT RUN.
+
 ## v5.1.2 — 2026-12-13
 
 ### PATCH — Knowledge preservation audit

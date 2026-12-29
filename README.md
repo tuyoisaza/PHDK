@@ -37,7 +37,7 @@
 
 
 **Project Handoff to Development Kit**\
-**Version v5.1.2**
+**Version v5.2.0**
 
 **Maintainer proposal (not active policy):** [Knowledge-Preserving Adaptive Framework — technical revision brief v2.0](docs/briefs/phdk-adaptive-execution.v2.md) ([document index](docs/INDEX.md)). Publication does not authorize implementation or change downstream standards.
 
@@ -412,6 +412,8 @@ Autonomy operates inside explicit human direction. Owners define intent, portfol
 No unattended/overnight execution, recurring agents, Actions/hosted CI activation, local runtime tests, Docker, preview servers/new staging/databases, secret inspection, real-data test mutations or **unapproved** provider administration. Browser/headless **product** verification is only scoped UAT/UAT Fix on the existing permitted deployment; separately owner-authorized provider-console setup follows the external configuration standard. Static design artifact creation is distinct, and never proves behavior. See [EXECUTION_SCOPE.md](EXECUTION_SCOPE.md) and [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md).
 
 ## Stack review on upgrade
+
+The [current threat intelligence and agent trust review](PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review) is part of each triggered security review: recent primary-source campaigns, evidence-bounded agent/CI/repository/host checks, safe pre-execution inspection, and scoped mitigation. No new background scanner, provider changes or automatic product rollout.
 
 Every `PHDK upgrade` / `PHDK upgrade force` includes the bounded read-only [Stack Security Review](PHDK_SECURE.md#stack-security-review), even when standards are already current. Preflight runs it once when adopting a new version. It checks runtimes, resolved dependencies/frameworks, images and data engines against current official advisories/support schedules, separating source, build and deployed evidence.
 

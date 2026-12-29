@@ -1,3 +1,7 @@
+## v5.2.0 — Threat intelligence and agent trust
+
+Add a cross-cutting review to existing Stack Security Review: dated primary sources, scope/applicability, static evidence, protected agent/IDE/CI execution surfaces and incident-safe escalation. Maintain six completion categories, current permissions, explicit UAT and no unattended jobs or automatic downstream upgrades. Canonical and installed source-policy guards enforce routing, not runtime security.
+
 ## v5.1.2 — H0 preservation evidence
 
 Canonical audit of v5.1.1 (350246b) with source and discovery references. The v5.1.1 brief and this audit preserve the v5.1.0 execution contracts. H1 scope remains undecided.
