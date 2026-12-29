@@ -147,3 +147,7 @@ PHDK is the owner's standardized engineering system for a related project portfo
 - Assess the described behavior carefully: current authorization may already cover auth/payment/data/architecture work. Do not invent undisclosed destructive changes, spending, access, or control bypasses from a broad statement that there is no risk.
 - Do not ask for duplicate approval of a clear current request or create a per-stage pause in Auto; satisfy actual required controls before publication.
 - Never treat a blocker or a completed task as permission to create automation or another mission.
+
+## Current security intelligence
+
+At every triggered Stack Security Review, use the [current threat intelligence and agent trust review](PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review): current primary alerts, actual exposure, neutral static inspection before changed/unfamiliar project-controlled execution, evidence and scoped remediation. No new command or background job.

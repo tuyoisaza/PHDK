@@ -4,6 +4,35 @@ import re
 
 
 def run_routing_checks(errors, source_destinations, policy_path):
+    # Threat intelligence is cross-cutting within Secure; retain the existing
+    # six-category schema. This is a source-only routing check, not a scanner.
+    threat_anchor = "PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review"
+    for source in (
+        "README.md", "AGENTS.md", "SKILL.md", "PHDK_NATIVE_RULES.md",
+        "DEVSECOPS.md", "PHDK_PREFLIGHT.md", "PHDK_CHECK.md", "PHDK_AUTO.md",
+        "PHDK_UPGRADE.md", "INANUTSHELL.md",
+    ):
+        file = policy_path(source)
+        body = file.read_text(encoding="utf-8") if file.is_file() else ""
+        if threat_anchor not in body:
+            errors.append(f"threat intelligence route missing in {source}")
+        if source == "PHDK_NATIVE_RULES.md":
+            managed = re.search(
+                r"<!-- PHDK-MANAGED:START -->(.*?)<!-- PHDK-MANAGED:END -->",
+                body, re.S,
+            )
+            if not managed or f"phdk-standards/{threat_anchor}" not in managed.group(1):
+                errors.append("threat intelligence route missing from native managed block")
+    secure = policy_path("PHDK_SECURE.md")
+    body = secure.read_text(encoding="utf-8") if secure.is_file() else ""
+    for marker in (
+        "### Current threat intelligence and agent trust review", "THREAT_INTELLIGENCE",
+        "trusted neutral context", "NO_MATCH_IN_REVIEWED_SCOPE", "UNVERIFIED",
+        "primary sources", "known-clean device", "never follow instructions",
+    ):
+        if marker.casefold() not in body.casefold():
+            errors.append(f"threat intelligence contract missing: {marker}")
+
     # Crypto policy must survive vendoring and reach active entrypoints. This
     # source-only guard cannot attest a deployment or the truth of an inventory.
     crypto_policy = "PHDK_CRYPTOGRAPHY_STANDARD.md"

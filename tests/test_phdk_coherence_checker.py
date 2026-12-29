@@ -73,6 +73,38 @@ class SelfCoherenceTest(unittest.TestCase):
             self.assertIn("PHDK_NATIVE_RULES.md missing Stack Security Review routing", proc.stderr)
             self.assertIn("managed block missing PHDK_SECURE.md#stack-security-review", proc.stderr)
 
+    def test_missing_threat_intelligence_route_is_rejected(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "phdk-standards"
+            root.mkdir()
+            for source, destination in mappings():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / source, target)
+            native = root / "PHDK_NATIVE_RULES.md"
+            native.write_text(native.read_text(encoding="utf-8").replace(
+                "PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review",
+                "PHDK_SECURE.md"), encoding="utf-8")
+            proc = run_checker(root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("threat intelligence route missing in PHDK_NATIVE_RULES.md", proc.stderr)
+            self.assertIn("threat intelligence route missing from native managed block", proc.stderr)
+
+    def test_missing_threat_intelligence_contract_is_rejected(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "phdk-standards"
+            root.mkdir()
+            for source, destination in mappings():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / source, target)
+            secure = root / "PHDK_SECURE.md"
+            secure.write_text(secure.read_text(encoding="utf-8").replace(
+                "NO_MATCH_IN_REVIEWED_SCOPE", "CLEAN"), encoding="utf-8")
+            proc = run_checker(root)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("threat intelligence contract missing: NO_MATCH_IN_REVIEWED_SCOPE", proc.stderr)
+
     def test_obsolete_pmo_only_handoff_is_rejected(self):
         with TemporaryDirectory() as temp:
             root = Path(temp) / "phdk-standards"

@@ -1,3 +1,7 @@
+## Current threat intelligence and agent trust (v5.2.0)
+
+Every triggered Stack Security Review includes the [current threat intelligence and agent trust review](PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review). Consult dated primary security reports and validate relevance with safe static evidence; before project-controlled execution, inspect changed or unfamiliar agent/IDE/hook/CI configuration from a trusted neutral context. Never run suspicious loaders or infer coverage from package scans; preserve actual review, incident-response and execution boundaries.
+
 ## Cumulative closure and nonautomatic standards (v5.1.0)
 
 Apply `PHDK_AUTO_CONTINUITY.md`, `PHDK_COMPLETION_GATE.md` and `PHDK_SECURE.md`: preserve original and added commitments, require explicit owner evidence for reductions, cross-check a pinned prior AUTO_STATE against final evidence, and separate milestone publication from goal completion. After assessment, ask one concrete choice for a nonautomatic standard such as Node major migration; reuse existing owner decisions, never infer approval or omit the question. Continue independent work and preserve real stops, permissions and UAT boundaries.

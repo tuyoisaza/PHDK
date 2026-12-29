@@ -275,6 +275,8 @@ Do not fix genuine DECISION REQUIRED or EXTERNAL / MANUAL items merely because t
 
 ## Stack review evidence
 
+Reconcile the [current threat intelligence and agent trust review](PHDK_SECURE.md#current-threat-intelligence-and-agent-trust-review), including non-CVE campaigns, evidence freshness, actual AI/CI execution surfaces and unavailable repository/host evidence. Preserve affected execution stops and report partial coverage; do not convert an incomplete index or no known dependency advisories into clearance.
+
 Consume and revalidate the [Stack Security Review](PHDK_SECURE.md#stack-security-review) from Upgrade, Preflight adoption, Plan or Secure. Check its repository/input hashes, deployment identifiers, advisory/support dates and scope; refresh affected stale evidence, not every unchanged component. Reuse STANDARDS_SYNC, STACK_REVIEW_COVERAGE and STACK_SECURITY_STATUS and classify findings with this Check report's existing severities/remediation categories. A sync success or zero package advisories cannot prove runtime/image/data-engine security. Record missing access and deployed-version evidence as UNVERIFIED. Bare Check remains audit-only; Check Fix and existing current remediation authorization keep their stated write/delivery limits.
 
 ## Relationship to other commands
