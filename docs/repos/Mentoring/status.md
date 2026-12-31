@@ -2,14 +2,14 @@
 repository: tuyoisaza/Mentoring
 repository_url: https://github.com/tuyoisaza/Mentoring
 default_branch: main
-observed_repository_sha: bbaf1beab8cea21a5337bd3087f457e3606c3426
-observed_at_utc: 2026-12-15T03:57:29.071Z
-phdk_version: 5.1.2
-phdk_canonical_version: 5.1.2
+observed_repository_sha: 51bcda1a0139d87b7a19b5ace0bd098c70cfa8a5
+observed_at_utc: 2026-12-31T15:11:01.2395555Z
+phdk_version: 5.2.0
+phdk_canonical_version: 5.2.0
 phdk_status: CURRENT
 tech_stack:
   runtimes:
-    - {name: node, declared: ">=26.15.0 <27", resolved: "26.15.0", deployed: UNVERIFIED}
+    - {name: node, declared: ">=26.15.0 <27", resolved: "26.15.1", deployed: UNVERIFIED}
   frameworks:
     - {name: Next.js, resolved: "15.5.29", deployed: UNVERIFIED}
     - {name: NestJS, resolved: "11.2.1", deployed: UNVERIFIED}
@@ -21,11 +21,11 @@ tech_stack:
     - {name: "ghcr.io/railwayapp-templates/postgres-ssl:18", digest: UNVERIFIED}
 stack_review:
   status: PARTIAL
-  reviewed_at_utc: 2026-12-15T03:57:29.071Z
-  evidence: https://github.com/tuyoisaza/Mentoring/pull/206
-  findings: {critical: 0, high: 0, medium: 0, low: 0}
+  reviewed_at_utc: 2026-12-31T15:11:01.2395555Z
+  evidence: https://github.com/tuyoisaza/Mentoring/pull/339
+  findings: {critical: 1, high: 1, medium: 9, low: 1}
 uleds_status: IMPLEMENTED_SOURCE
 central_status_source: PHDK
 ---
 
-Mentoring 1.52.3 adopted PHDK 5.1.2. Full and production pnpm audits reported zero known vulnerabilities. Build and type checks passed on Node 26.15.0. Railway reported the API, web and PostgreSQL services sleeping. Exact deployed runtime, native libraries, image digests and database patch remain unverified. Source uses AES-256-GCM and scrypt. Effective TLS and key management remain unverified. UAT was not run.
+Mentoring 1.155.1 adopted PHDK 5.2.0. STACK_SECURITY_STATUS FINDINGS. CI and .node-version pin Node 26.15.0 affected by the December 17 Node advisory. Local checks used 26.15.1. Counts combine one runtime issue with pnpm audit entries. The high js-yaml finding was absent from the production filter. Postgres and image declarations are from prior inventory. Runtime deployment, native binaries, image digests, TLS, key management and agent host trust remain unverified. UAT was not run.
